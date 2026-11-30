@@ -13,6 +13,10 @@ export default defineConfig({
             '@': path.resolve(__dirname, './src'),
         },
     },
+    build: {
+        // Keep fonts as separate cacheable files instead of inlining small ones into the CSS.
+        assetsInlineLimit: (file: string) => (file.endsWith('.woff2') ? false : undefined),
+    },
     server: {
         port: 3000,
     },

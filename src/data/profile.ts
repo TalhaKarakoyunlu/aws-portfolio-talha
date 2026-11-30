@@ -35,3 +35,9 @@ export const skillGroups: SkillGroup[] = [
     items: ['Python', 'PyTorch', 'OpenCV', 'YOLOv8', 'LoRA fine-tuning'],
   },
 ];
+
+export const contact = {
+  email: 'karakoyunlutalha34@gmail.com',
+  github: 'https://github.com/TalhaKarakoyunlu',
+  linkedin: 'https://www.linkedin.com/in/talhakarakoyunlu',
+};

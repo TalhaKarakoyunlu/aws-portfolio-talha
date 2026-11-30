@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from '@/App';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { LanguageProvider } from '@/context/LanguageContext';
+import '@/fonts.css';
 import '@/index.css';
 
 // The production HTML is prerendered (see scripts/prerender.mjs) so crawlers and link

@@ -1,22 +1,22 @@
-import { Link } from 'react-router-dom';
+import { ButtonLink, Container, MonoLabel } from '@/components/ui';
 import { useLanguage } from '@/context/LanguageContext';
 
 const NotFound = () => {
   const { messages: m } = useLanguage();
 
   return (
-    <main id="top" className="min-h-screen px-4 pt-28 pb-24">
-      <section className="max-w-3xl mx-auto text-center">
-        <p className="font-mono text-sm text-app-accent mb-4">404</p>
-        <h1 className="text-3xl md:text-4xl font-semibold text-app-text mb-4">{m.meta.notFoundTitle}</h1>
-        <p className="text-app-muted mb-8">{m.meta.notFoundDescription}</p>
-        <Link
-          to="/"
-          className="inline-flex items-center justify-center px-6 py-3 border border-app-accent text-app-accent rounded hover:bg-app-surface transition-colors"
-        >
-          {m.nav.home}
-        </Link>
-      </section>
+    <main id="top" className="relative overflow-hidden">
+      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
+      <Container className="relative flex min-h-[80vh] flex-col items-start justify-center pb-24 pt-36">
+        <MonoLabel className="text-[13px] text-app-accent">404</MonoLabel>
+        <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-app-heading md:text-6xl">
+          {m.meta.notFoundTitle}
+        </h1>
+        <p className="mt-6 text-lg text-app-muted">{m.meta.notFoundDescription}</p>
+        <div className="mt-10">
+          <ButtonLink to="/">{m.nav.home}</ButtonLink>
+        </div>
+      </Container>
     </main>
   );
 };

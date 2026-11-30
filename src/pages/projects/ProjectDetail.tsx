@@ -1,39 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
-import { FaArrowLeft, FaTimes } from 'react-icons/fa';
+import { FaArrowLeft, FaArrowRight, FaTimes } from 'react-icons/fa';
+import { ButtonAnchor, ButtonLink, Container, MonoLabel, Reveal, SectionHeading, TimelineRow } from '@/components/ui';
+import { isExternal } from '@/lib/links';
 import { useLanguage } from '@/context/LanguageContext';
+import { getProjectBySlug, getProjects, type ProjectGalleryItem } from '@/data/projects';
 import { interpolate } from '@/locales/interpolate';
-import { getProjectBySlug, type ProjectGalleryItem } from '@/data/projects';
-
-const CARD_LIFT =
-  'transition-transform duration-200 ease-out hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 motion-reduce:transition-none';
 
 const ProjectDetail = () => {
   const { slug } = useParams();
   const { locale, messages: m } = useLanguage();
-  const shouldReduceMotion = useReducedMotion();
   const [active, setActive] = useState<ProjectGalleryItem | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const project = getProjectBySlug(slug ?? '', locale);
-  const hasMeta = Boolean(project?.role || project?.timeline);
-  const caseStudyLabel = project?.featured
-    ? m.projectDetail.featuredCaseStudy
-    : m.projectDetail.caseStudy;
-
-  const fadeUp = (delay = 0) => ({
-    initial: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
-    animate: { opacity: 1, y: 0 },
-    transition: { delay, duration: 0.6 },
-  });
 
   useEffect(() => {
     if (!active) {
-      if (previouslyFocusedRef.current) {
-        previouslyFocusedRef.current.focus();
-        previouslyFocusedRef.current = null;
-      }
+      previouslyFocusedRef.current?.focus();
+      previouslyFocusedRef.current = null;
       return;
     }
     previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
@@ -52,224 +37,197 @@ const ProjectDetail = () => {
 
   if (!project) {
     return (
-      <main className="min-h-screen px-4 pt-28 pb-24">
-        <section className="max-w-4xl mx-auto text-center">
-          <h1 className="text-3xl md:text-4xl font-semibold text-app-text mb-4">
-            {m.projectDetail.notFoundTitle}
-          </h1>
-          <p className="text-app-muted mb-6">{m.projectDetail.notFoundBody}</p>
-          <Link
-            to="/projects"
-            className="inline-flex items-center justify-center px-6 py-3 border border-app-accent text-app-accent rounded hover:bg-app-surface transition-colors"
-          >
-            {m.projectDetail.backToProjects}
-          </Link>
-        </section>
+      <main id="top" className="pb-24 pt-40">
+        <Container className="max-w-3xl text-center">
+          <MonoLabel className="text-[13px] text-app-accent">404</MonoLabel>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-app-heading">{m.projectDetail.notFoundTitle}</h1>
+          <p className="mt-4 text-app-muted">{m.projectDetail.notFoundBody}</p>
+          <div className="mt-8">
+            <ButtonLink to="/projects">{m.projectDetail.backToProjects}</ButtonLink>
+          </div>
+        </Container>
       </main>
     );
   }
 
+  const all = getProjects(locale);
+  const position = all.findIndex((item) => item.slug === project.slug);
+  const next = all[(position + 1) % all.length];
+  const meta = [m.projectCategories[project.category], project.year].filter(Boolean).join(' · ');
+
+  const sections = [
+    { title: m.projectDetail.problem, body: [project.problem] },
+    { title: m.projectDetail.approach, body: project.approach },
+    { title: m.projectDetail.outcome, body: project.outcome },
+    { title: m.projectDetail.challenges, body: project.challenges },
+  ];
+
   return (
-    <main className="min-h-screen px-4 pt-28 pb-24">
-      <div className="max-w-6xl mx-auto mb-6">
+    <main id="top" className="pb-24 pt-28 md:pt-32">
+      <Container>
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-sm text-app-muted hover:text-app-text transition-colors"
+          className="inline-flex items-center gap-2 font-mono text-[13px] text-app-subtle transition-colors hover:text-app-heading"
         >
-          <FaArrowLeft className="text-xs" />
+          <FaArrowLeft aria-hidden="true" className="text-[10px]" />
           {m.projectDetail.allProjects}
         </Link>
-      </div>
 
-      <section className="max-w-6xl mx-auto">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-          <div>
-            <motion.p {...fadeUp(0)} className="text-sm uppercase text-app-accent/80 tracking-widest">
-              {caseStudyLabel}
-            </motion.p>
-            <motion.h1
-              {...fadeUp(0.1)}
-              className="text-4xl md:text-5xl font-semibold text-app-text mt-2"
-            >
+        <header className="mt-10 grid gap-10 border-b border-app-border pb-12 lg:grid-cols-12">
+          <div className="animate-fade-up motion-reduce:animate-none lg:col-span-8">
+            <MonoLabel className="text-[13px]">
+              {meta}
+              {project.featured ? <span className="text-app-accent"> · {m.projectDetail.featuredCaseStudy}</span> : null}
+            </MonoLabel>
+            <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-app-heading md:text-6xl">
               {project.title}
-            </motion.h1>
-            <motion.p {...fadeUp(0.2)} className="text-app-muted mt-4 max-w-2xl">
-              {project.summary}
-            </motion.p>
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-app-muted">{project.summary}</p>
+            {project.links.length > 0 ? (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.links.map((link, index) => {
+                  const external = isExternal(link.href, link.external);
+                  return (
+                    <ButtonAnchor
+                      key={link.href}
+                      variant={index === 0 ? 'primary' : 'secondary'}
+                      href={link.href}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noreferrer' : undefined}
+                    >
+                      {link.label}
+                    </ButtonAnchor>
+                  );
+                })}
+              </div>
+            ) : null}
           </div>
-          {hasMeta ? (
-            <motion.div
-              {...fadeUp(0.25)}
-              className="rounded-xl border border-app-border bg-app-surface px-5 py-4 text-sm text-app-muted"
-            >
-              {project.role ? <div className="text-app-text font-semibold">{project.role}</div> : null}
-              {project.timeline ? <div className="mt-1">{project.timeline}</div> : null}
-            </motion.div>
-          ) : null}
-        </div>
 
-        <motion.div
-          {...fadeUp(0.3)}
-          className="rounded-2xl border border-app-border bg-app-surface p-6"
-        >
-          <div className="flex flex-wrap gap-2 text-sm text-app-text">
-            {project.stack.map((item) => (
-              <span
-                key={item}
-                className="px-3 py-1 rounded-full border border-app-border bg-app-bg/60"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-          <div className="mt-5 flex flex-wrap gap-3">
-            {project.links.map((link) => {
-              const isExternal = link.external ?? link.href.startsWith('http');
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={isExternal ? '_blank' : undefined}
-                  rel={isExternal ? 'noreferrer' : undefined}
-                  className="inline-flex items-center justify-center px-4 py-2 border border-app-accent text-app-accent rounded hover:bg-app-surface transition-colors text-sm"
-                >
-                  {link.label}
-                </a>
-              );
-            })}
-          </div>
-        </motion.div>
-      </section>
+          <dl className="self-end text-sm lg:col-span-4">
+            {project.role ? (
+              <div className="border-t border-app-border py-4">
+                <dt className="font-mono text-xs text-app-subtle">{m.projectDetail.role}</dt>
+                <dd className="mt-1 text-app-heading">{project.role}</dd>
+              </div>
+            ) : null}
+            {project.timeline ? (
+              <div className="border-t border-app-border py-4">
+                <dt className="font-mono text-xs text-app-subtle">{m.projectDetail.timeline}</dt>
+                <dd className="mt-1 text-app-heading">{project.timeline}</dd>
+              </div>
+            ) : null}
+            <div className="border-t border-app-border py-4">
+              <dt className="font-mono text-xs text-app-subtle">{m.projectDetail.stack}</dt>
+              <dd className="mt-1 leading-relaxed text-app-heading">{project.stack.join(' · ')}</dd>
+            </div>
+          </dl>
+        </header>
 
-      <section className="max-w-6xl mx-auto mt-12">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {project.highlights.map((highlight, index) => (
-            <motion.div
-              key={highlight.label}
-              {...fadeUp(0.35 + index * 0.05)}
-              className={`rounded-xl border border-app-border bg-app-surface p-4 text-center ${CARD_LIFT}`}
-            >
-              <div className="text-xl font-semibold text-app-text">{highlight.value}</div>
-              <div className="text-xs text-app-muted mt-1">{highlight.label}</div>
-            </motion.div>
+        <dl className="grid grid-cols-2 border-l border-app-border lg:grid-cols-4">
+          {project.highlights.map((highlight) => (
+            <div key={highlight.label} className="border-b border-r border-app-border px-5 py-6">
+              <dt className="font-mono text-xs text-app-subtle">{highlight.label}</dt>
+              <dd className="mt-2 text-lg font-semibold tracking-tight text-app-heading md:text-xl">{highlight.value}</dd>
+            </div>
           ))}
-        </div>
-      </section>
+        </dl>
 
-      <section className="max-w-6xl mx-auto mt-12 grid gap-6 lg:grid-cols-3">
-        <motion.div
-          {...fadeUp(0.45)}
-          className={`rounded-2xl border border-app-border bg-app-surface p-6 ${CARD_LIFT}`}
-        >
-          <h2 className="text-lg font-semibold text-app-text mb-3">{m.projectDetail.problem}</h2>
-          <p className="text-app-muted text-sm leading-relaxed">{project.problem}</p>
-        </motion.div>
-        <motion.div
-          {...fadeUp(0.5)}
-          className={`rounded-2xl border border-app-border bg-app-surface p-6 ${CARD_LIFT}`}
-        >
-          <h2 className="text-lg font-semibold text-app-text mb-3">{m.projectDetail.approach}</h2>
-          <ul className="text-app-muted text-sm space-y-2 list-disc list-inside">
-            {project.approach.map((item) => (
-              <li key={item}>{item}</li>
+        <Reveal className="mt-16">
+          <div className="border-t border-app-border">
+            {sections.map((section) => (
+              <TimelineRow key={section.title} label={section.title}>
+                {section.body.length === 1 ? (
+                  <p className="max-w-3xl leading-relaxed text-app-text">{section.body[0]}</p>
+                ) : (
+                  <ul className="max-w-3xl space-y-3">
+                    {section.body.map((item) => (
+                      <li key={item} className="relative pl-5 leading-relaxed text-app-text">
+                        <span aria-hidden="true" className="absolute left-0 top-[0.7em] h-px w-2.5 bg-app-accent" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </TimelineRow>
             ))}
-          </ul>
-        </motion.div>
-        <motion.div
-          {...fadeUp(0.55)}
-          className={`rounded-2xl border border-app-border bg-app-surface p-6 ${CARD_LIFT}`}
-        >
-          <h2 className="text-lg font-semibold text-app-text mb-3">{m.projectDetail.outcome}</h2>
-          <ul className="text-app-muted text-sm space-y-2 list-disc list-inside">
-            {project.outcome.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </motion.div>
-      </section>
+          </div>
+        </Reveal>
 
-      <section className="max-w-6xl mx-auto mt-12">
-        <motion.h2 {...fadeUp(0.6)} className="text-2xl font-semibold text-app-text mb-6">
-          {m.projectDetail.gallery}
-        </motion.h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          {project.gallery.map((item, index) => (
-            <motion.div
-              key={item.src}
-              {...fadeUp(0.65 + index * 0.05)}
-              className={`rounded-2xl border border-app-border bg-app-surface p-4 ${CARD_LIFT}`}
-            >
-              <button
-                type="button"
-                onClick={() => setActive(item)}
-                aria-label={interpolate(m.projectDetail.openImageAria, { alt: item.alt })}
-                className="block w-full rounded-xl overflow-hidden cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-app-accent group"
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className="w-full h-56 object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100 motion-reduce:transition-none"
-                />
-              </button>
-              <p className="text-sm text-app-muted mt-3">{item.caption}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto mt-12">
-        <motion.h2 {...fadeUp(0.7)} className="text-2xl font-semibold text-app-text mb-4">
-          {m.projectDetail.challenges}
-        </motion.h2>
-        <div className="rounded-2xl border border-app-border bg-app-surface p-6">
-          <ul className="text-app-muted text-sm space-y-2 list-disc list-inside">
-            {project.challenges.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <AnimatePresence>
-        {active ? (
-          <motion.div
-            key="lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-label={m.projectDetail.lightboxAria}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setActive(null);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Tab') {
-                e.preventDefault();
-                closeButtonRef.current?.focus();
-              }
-            }}
-            className="fixed inset-0 z-50 bg-black/80 flex flex-col items-center justify-center p-4"
-          >
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={() => setActive(null)}
-              aria-label={m.projectDetail.closeLightbox}
-              className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-app-surface/80 border border-app-border text-app-text hover:bg-app-surface transition-colors focus:outline-none focus:ring-2 focus:ring-app-accent"
-            >
-              <FaTimes />
-            </button>
-            <img
-              src={active.src}
-              alt={active.alt}
-              className="max-w-5xl max-h-[80vh] w-auto h-auto object-contain rounded-xl"
-            />
-            <p className="text-sm text-app-muted mt-4 max-w-2xl text-center">{active.caption}</p>
-          </motion.div>
+        {project.gallery.length > 0 ? (
+          <Reveal className="mt-20">
+            <SectionHeading title={m.projectDetail.gallery} />
+            <div className="grid gap-6 md:grid-cols-2">
+              {project.gallery.map((item) => (
+                <figure key={item.src}>
+                  <button
+                    type="button"
+                    onClick={() => setActive(item)}
+                    aria-label={interpolate(m.projectDetail.openImageAria, { alt: item.alt })}
+                    className="group block w-full cursor-zoom-in overflow-hidden rounded-xl border border-app-border bg-app-surface"
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                  </button>
+                  <figcaption className="mt-3 text-sm text-app-muted">{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Reveal>
         ) : null}
-      </AnimatePresence>
+
+        {next && next.slug !== project.slug ? (
+          <Link
+            to={`/projects/${next.slug}`}
+            className="group mt-24 flex items-center justify-between gap-6 border-y border-app-border py-8 transition-colors hover:border-app-border-strong"
+          >
+            <span>
+              <MonoLabel>{m.projectDetail.nextProject}</MonoLabel>
+              <span className="mt-2 block text-2xl font-semibold tracking-tight text-app-heading md:text-3xl">
+                {next.title}
+              </span>
+            </span>
+            <FaArrowRight
+              aria-hidden="true"
+              className="shrink-0 text-app-subtle transition-transform group-hover:translate-x-1 group-hover:text-app-accent motion-reduce:transition-none"
+            />
+          </Link>
+        ) : null}
+      </Container>
+
+      {active ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={m.projectDetail.lightboxAria}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActive(null);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Tab') {
+              e.preventDefault();
+              closeButtonRef.current?.focus();
+            }
+          }}
+          className="fixed inset-0 z-[60] flex animate-fade-up flex-col items-center justify-center bg-black/85 p-4 motion-reduce:animate-none"
+        >
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={() => setActive(null)}
+            aria-label={m.projectDetail.closeLightbox}
+            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10"
+          >
+            <FaTimes aria-hidden="true" />
+          </button>
+          <img src={active.src} alt={active.alt} className="h-auto max-h-[80vh] w-auto max-w-5xl rounded-lg object-contain" />
+          <p className="mt-4 max-w-2xl text-center text-sm text-white/75">{active.caption}</p>
+        </div>
+      ) : null}
     </main>
   );
 };
