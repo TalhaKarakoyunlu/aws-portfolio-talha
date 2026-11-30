@@ -2,8 +2,56 @@ import type { ProjectDetail } from '@/data/projectTypes';
 
 export const projectsTr: ProjectDetail[] = [
   {
+    title: 'Portföy Websitesi',
+    slug: 'portfolio-website',
+    category: 'web',
+    year: 2026,
+    role: 'Tek geliştirici',
+    timeline: '2026',
+    summary:
+      'Şu an gezdiğiniz site. Tasarımını, geliştirmesini ve yayınını kendim yaptığım, React ve TypeScript ile yazılmış iki dilli bir portföy. Route 53 arkasında S3 ve CloudFront üzerinde sunucusuz olarak çalışıyor; GitHub Actions hattı AWS\'ye saklı anahtar yerine OIDC ile bağlanıyor.',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'AWS S3', 'CloudFront', 'Route 53', 'GitHub Actions'],
+    highlights: [
+      { label: 'Diller', value: 'Türkçe ve İngilizce' },
+      { label: 'Barındırma', value: 'S3 + CloudFront' },
+      { label: 'Yayın', value: 'main\'e push, dakikalar içinde canlı' },
+      { label: 'CI\'da AWS anahtarı', value: 'Yok (OIDC)' },
+    ],
+    problem:
+      'Nasıl çalıştığımın kendisi bir kanıt olan bir portföy istedim: hızlı, çalıştırması ucuz, güncel tutması kolay ve hazır bir site oluşturucudaki şablon yerine gerçek bir ürün gibi yayınlanan bir site.',
+    approach: [
+      'Arayüzü Vite üzerinde React, TypeScript ve Tailwind CSS ile kurdum. Projeler, deneyim ve yetenekler gibi tüm içerikler sayfalara gömülmek yerine tipli veri dosyalarında duruyor.',
+      'Türkçe ve İngilizce desteğini küçük ve tipli bir çeviri katmanıyla ekledim. Eksik bir metin sayfada boş görünmek yerine tip kontrolünde hata veriyor.',
+      'Statik build\'i CloudFront arkasında S3\'te barındırıp Route 53 üzerinden özel alan adına bağladım. Bu sayede çalıştırma maliyeti neredeyse sıfır.',
+      'main\'e her push\'ta build alan, S3\'e senkronlayan ve CloudFront önbelleğini temizleyen bir GitHub Actions hattı kurdum. AWS\'ye OIDC ile bağlandığı için repoda uzun ömürlü anahtar tutulmuyor.',
+      'Her sayfayı build sırasında statik HTML olarak önceden render ediyorum. Böylece arama motorları ve link önizlemeleri gerçek içeriği görüyor; Türkçe ve İngilizce proje dosyaları birbirinden ayrışırsa da build hata veriyor.',
+    ],
+    outcome: [
+      'Bir veri dosyasını düzenleyip push etmekle güncellenen, yayını baştan sona hattın üstlendiği bir site.',
+      'Sayfa bazında başlık, açıklama ve önizleme görselleri; sayfaların kullandığı veriden üretilen bir sitemap.',
+      'DNS\'ten önbellek başlıklarına kadar tamamen bana ait, küçük ama gerçek bir bulut altyapısı.',
+    ],
+    challenges: [
+      'S3 üzerindeki tek sayfalı uygulamalar özen istiyor: derin linkler ve gerçek 404\'ler için dosyaları yüklemek yetmiyor, bir CloudFront fonksiyonu ve hata sayfası ayarı gerekiyor.',
+      'Uzun proje anlatımlarında iki dili, içerikler sessizce birbirinden ayrışmadan senkron tutmak.',
+      'Hattın saklı bir kimlik bilgisi olmadan yayın yapabilmesi için GitHub ile AWS arasındaki OIDC güven ilişkisini doğru kurmak.',
+    ],
+    gallery: [
+      {
+        src: '/portfolio-website-home.webp',
+        alt: 'Portföy websitesinin koyu temadaki ana sayfası',
+        caption: 'Koyu temada ana sayfa.',
+      },
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/TalhaKarakoyunlu/aws-portfolio-talha', external: true },
+    ],
+  },
+  {
     title: 'Yangın ve Duman Tespit Sistemi',
     slug: 'fire-detection',
+    category: 'ai',
+    year: 2024,
     featured: true,
     role: 'Bilgisayarlı Görü Stajyeri',
     timeline: 'Ağu 2024 - Eyl 2024',
@@ -70,6 +118,8 @@ export const projectsTr: ProjectDetail[] = [
   {
     title: 'Qwen2.5 Müşteri Destek Sohbet Botu',
     slug: 'qwen-chatbot',
+    category: 'ai',
+    year: 2025,
     role: 'Yapay Zeka Araştırma Stajyeri',
     timeline: 'Haz 2025 - Ağu 2025',
     summary:
@@ -121,6 +171,8 @@ export const projectsTr: ProjectDetail[] = [
   {
     title: 'miRKeggGSM',
     slug: 'mirkegggsm',
+    category: 'research',
+    year: 2025,
     role: 'Öğrenci Araştırmacı - Bitirme Projesi',
     timeline: 'Eyl 2024 - Oca 2025',
     summary:
@@ -173,6 +225,8 @@ export const projectsTr: ProjectDetail[] = [
   {
     title: 'Pixie',
     slug: 'pixie',
+    category: 'mobile',
+    year: 2023,
     role: 'Öğrenci Geliştirici · Grup Projesi',
     timeline: '2023 (Abdullah Gül Üniversitesi)',
     summary:
@@ -219,17 +273,14 @@ export const projectsTr: ProjectDetail[] = [
         alt: 'Siyah beyaz ve renklendirilmiş foto yan yana',
         caption: 'Yapay zeka ile siyah beyaz görsellerin renklendirilmesi.',
       },
-      {
-        src: '/pixie-gallery.webp',
-        alt: 'Dizin tarayıcısı açık Pixie galeri seçici',
-        caption: 'Klasör yapısını destekleyen cihaz galeri yöneticisi.',
-      },
     ],
     links: [{ label: 'GitHub', href: 'https://github.com/TalhaKarakoyunlu/Pixie', external: true }],
   },
   {
     title: 'Musing',
     slug: 'music-app', // URL için kasıtlı slug: `music-app`; arayüzdeki ürün adı: "Musing".
+    category: 'web',
+    year: 2023,
     role: 'Öğrenci Geliştirici · Grup Projesi',
     timeline: 'Haz 2023 (Abdullah Gül Üniversitesi)',
     summary:
@@ -287,6 +338,7 @@ export const projectsTr: ProjectDetail[] = [
   {
     title: 'Sohbet Uygulaması',
     slug: 'chat-app',
+    category: 'mobile',
     summary: 'İstemci tarafında Flutter kullanılarak geliştirilen; mesajların ağ üzerinde AES-256 ile şifrelendiği ve MySQL veritabanında güvenli bir şekilde yedeklendiği gerçek zamanlı bir sohbet uygulaması.',
     stack: ['Flutter', 'MySQL', 'AES-256'],
     highlights: [

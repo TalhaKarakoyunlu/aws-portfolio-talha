@@ -2,8 +2,56 @@ import type { ProjectDetail } from '@/data/projectTypes';
 
 export const projectsEn: ProjectDetail[] = [
   {
+    title: 'Portfolio Website',
+    slug: 'portfolio-website',
+    category: 'web',
+    year: 2026,
+    role: 'Solo developer',
+    timeline: '2026',
+    summary:
+      'The site you are on. A bilingual React and TypeScript portfolio that I designed, built and deployed myself on a serverless AWS setup: S3 and CloudFront behind Route 53, shipped by a GitHub Actions pipeline that authenticates with OIDC instead of stored keys.',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'AWS S3', 'CloudFront', 'Route 53', 'GitHub Actions'],
+    highlights: [
+      { label: 'Languages', value: 'Turkish & English' },
+      { label: 'Hosting', value: 'S3 + CloudFront' },
+      { label: 'Deploy', value: 'Push to main, live in minutes' },
+      { label: 'AWS credentials in CI', value: 'None stored (OIDC)' },
+    ],
+    problem:
+      'I wanted a portfolio that is itself evidence of how I work: fast, cheap to run, easy to keep current, and deployed the way a real product would be, rather than a template on a hosted builder.',
+    approach: [
+      'I built the frontend with React, TypeScript and Tailwind CSS on Vite, with every piece of content (projects, experience, skills) kept in typed data files instead of being hard-coded into pages.',
+      'I added Turkish and English with a small, typed translation layer, so a missing string fails the type check instead of showing up blank on the page.',
+      'I hosted the static build on S3 behind CloudFront with a custom domain on Route 53, which keeps the running cost close to zero.',
+      'I set up a GitHub Actions pipeline that builds, syncs to S3 and invalidates the CloudFront cache on every push to main, authenticating to AWS through OIDC so no long-lived keys live in the repository.',
+      'I prerender every page to static HTML at build time, so search engines and link previews see real content, and the build fails if the Turkish and English project files drift apart.',
+    ],
+    outcome: [
+      'A site I can update by editing a data file and pushing, with the deploy handled end to end by the pipeline.',
+      'Per-page titles, descriptions and preview images, plus a sitemap generated from the same data the pages use.',
+      'A small, real piece of cloud infrastructure that I own from DNS to cache headers.',
+    ],
+    challenges: [
+      'Single-page apps on S3 need care: deep links and real 404s require a CloudFront function and error-page setup rather than just uploading files.',
+      'Keeping two languages in sync across long case studies without the content quietly diverging.',
+      'Setting up the OIDC trust between GitHub and AWS correctly, so the pipeline can deploy without any stored credentials.',
+    ],
+    gallery: [
+      {
+        src: '/portfolio-website-home.webp',
+        alt: 'Home page of the portfolio website in dark mode',
+        caption: 'Home page in dark mode.',
+      },
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/TalhaKarakoyunlu/aws-portfolio-talha', external: true },
+    ],
+  },
+  {
     title: 'Fire & Smoke Detection System',
     slug: 'fire-detection',
+    category: 'ai',
+    year: 2024,
     featured: true,
     role: 'Computer Vision Intern',
     timeline: 'Aug 2024 - Sep 2024',
@@ -70,6 +118,8 @@ export const projectsEn: ProjectDetail[] = [
   {
     title: 'Qwen2.5 Customer Support Chatbot',
     slug: 'qwen-chatbot',
+    category: 'ai',
+    year: 2025,
     role: 'AI Research Intern',
     timeline: 'Jun 2025 - Aug 2025',
     summary:
@@ -121,6 +171,8 @@ export const projectsEn: ProjectDetail[] = [
   {
     title: 'miRKeggGSM',
     slug: 'mirkegggsm',
+    category: 'research',
+    year: 2025,
     role: 'Student Researcher - Capstone Project',
     timeline: 'Sep 2024 - Jan 2025',
     summary:
@@ -173,6 +225,8 @@ export const projectsEn: ProjectDetail[] = [
   {
     title: 'Pixie',
     slug: 'pixie',
+    category: 'mobile',
+    year: 2023,
     role: 'Student Developer · Group Project',
     timeline: '2023 (Abdullah Gül University)',
     summary:
@@ -219,17 +273,14 @@ export const projectsEn: ProjectDetail[] = [
         alt: 'Photo colorizer showing a black and white photo alongside the colorized result',
         caption: 'Colorizing black-and-white images using AI.',
       },
-      {
-        src: '/pixie-gallery.webp',
-        alt: 'Pixie gallery picker with directory browser open',
-        caption: 'Device gallery manager with folder structure support.',
-      },
     ],
     links: [{ label: 'GitHub', href: 'https://github.com/TalhaKarakoyunlu/Pixie', external: true }],
   },
   {
     title: 'Musing',
     slug: 'music-app', // URL slug stays `music-app` by design; the product name in the UI is "Musing".
+    category: 'web',
+    year: 2023,
     role: 'Student Developer · Group Project',
     timeline: 'Jun 2023 (Abdullah Gül University)',
     summary:
@@ -287,6 +338,7 @@ export const projectsEn: ProjectDetail[] = [
   {
     title: 'Chat App',
     slug: 'chat-app',
+    category: 'mobile',
     summary: 'A real-time chat application developed with a Flutter client, where messages are encrypted over the network using AES-256 and securely backed up in a MySQL database.',
     stack: ['Flutter', 'MySQL', 'AES-256'],
     highlights: [

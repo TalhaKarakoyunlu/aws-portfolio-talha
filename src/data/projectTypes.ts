@@ -15,9 +15,16 @@ export type ProjectLink = {
   external?: boolean;
 };
 
+/** Drives the filter on the Projects page. Labels live in the locale files. */
+export const PROJECT_CATEGORIES = ['web', 'mobile', 'ai', 'research'] as const;
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+
 export type ProjectDetail = {
   title: string;
   slug: string;
+  category: ProjectCategory;
+  /** Year the work was finished; newest projects are listed first. */
+  year?: number;
   summary: string;
   role?: string;
   timeline?: string;

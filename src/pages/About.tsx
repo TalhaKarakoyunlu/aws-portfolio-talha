@@ -2,14 +2,17 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FaArrowLeft } from 'react-icons/fa';
 import { useLanguage } from '@/context/LanguageContext';
-import { skills } from '@/data/profile';
+import { education } from '@/data/education';
+import { sortedExperience } from '@/data/experience';
+import { formatRange } from '@/data/localized';
+import { skillGroups } from '@/data/profile';
 
 const CARD_LIFT =
   'transition-transform duration-200 ease-out hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 motion-reduce:transition-none';
 
 const About = () => {
   const shouldReduceMotion = useReducedMotion();
-  const { messages: m } = useLanguage();
+  const { locale, messages: m } = useLanguage();
   const fadeUp = (delay = 0) => ({
     initial: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
     animate: { opacity: 1, y: 0 },
@@ -48,51 +51,42 @@ const About = () => {
           {m.about.experienceHeading}
         </motion.h2>
         <div className="flex flex-col gap-6">
-          <motion.div
-            {...fadeUp(0.35)}
-            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-          >
-            <h3 className="text-app-text font-semibold">{m.about.saTitle}</h3>
-            <ul className="text-app-muted text-sm space-y-2 mt-3 list-disc list-inside">
-              {m.about.saItems.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
-          </motion.div>
-
-          <motion.div
-            {...fadeUp(0.4)}
-            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-          >
-            <h3 className="text-app-text font-semibold">{m.about.afacTitle}</h3>
-            <p className="text-xs text-app-muted mt-1">{m.about.afacDates}</p>
-            <p className="text-app-muted text-sm mt-3">{m.about.afacBody}</p>
-            <div className="mt-4">
-              <Link
-                to="/projects/fire-detection"
-                className="inline-flex items-center justify-center px-4 py-2 border border-app-accent text-app-accent rounded hover:bg-app-surface transition-colors text-sm"
+          {sortedExperience().map((entry, index) => {
+            const details = entry.details[locale];
+            return (
+              <motion.div
+                key={entry.id}
+                {...fadeUp(0.35 + index * 0.05)}
+                className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
               >
-                {m.about.afacCta}
-              </Link>
-            </div>
-          </motion.div>
-
-          <motion.div
-            {...fadeUp(0.45)}
-            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-          >
-            <h3 className="text-app-text font-semibold">{m.about.aguTitle}</h3>
-            <p className="text-xs text-app-muted mt-1">{m.about.aguDates}</p>
-            <p className="text-app-muted text-sm mt-3">{m.about.aguBody}</p>
-            <div className="mt-4">
-              <Link
-                to="/projects/qwen-chatbot"
-                className="inline-flex items-center justify-center px-4 py-2 border border-app-accent text-app-accent rounded hover:bg-app-surface transition-colors text-sm"
-              >
-                {m.about.aguCta}
-              </Link>
-            </div>
-          </motion.div>
+                <h3 className="text-app-text font-semibold">
+                  {entry.company[locale]} · {entry.role[locale]}
+                </h3>
+                <p className="text-xs text-app-muted mt-1">
+                  {[formatRange(entry.start, entry.end, locale), entry.note?.[locale]].filter(Boolean).join(' · ')}
+                </p>
+                {details.length > 1 ? (
+                  <ul className="text-app-muted text-sm space-y-2 mt-3 list-disc list-inside">
+                    {details.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-app-muted text-sm mt-3">{details[0]}</p>
+                )}
+                {entry.projectSlug ? (
+                  <div className="mt-4">
+                    <Link
+                      to={`/projects/${entry.projectSlug}`}
+                      className="inline-flex items-center justify-center px-4 py-2 border border-app-accent text-app-accent rounded hover:bg-app-surface transition-colors text-sm"
+                    >
+                      {m.about.viewProject}
+                    </Link>
+                  </div>
+                ) : null}
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
@@ -100,11 +94,18 @@ const About = () => {
         <motion.h2 {...fadeUp(0.45)} className="text-2xl font-semibold text-app-text mb-6">
           {m.about.skillsHeading}
         </motion.h2>
-        <div className="flex flex-wrap gap-3 text-sm text-app-text">
-          {skills.map((skill) => (
-            <span key={skill} className="px-3 py-1 rounded-full border border-app-border bg-app-surface">
-              {skill}
-            </span>
+        <div className="grid gap-5 sm:grid-cols-2">
+          {skillGroups.map((group) => (
+            <div key={group.id}>
+              <h3 className="text-sm font-medium text-app-muted mb-2">{group.label[locale]}</h3>
+              <div className="flex flex-wrap gap-2 text-sm text-app-text">
+                {group.items.map((skill) => (
+                  <span key={skill} className="px-3 py-1 rounded-full border border-app-border bg-app-surface">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>
@@ -113,13 +114,20 @@ const About = () => {
         <motion.h2 {...fadeUp(0.5)} className="text-2xl font-semibold text-app-text mb-6">
           {m.about.educationHeading}
         </motion.h2>
-        <motion.div
-          {...fadeUp(0.55)}
-          className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-        >
-          <h3 className="text-app-text font-semibold">{m.about.eduAguTitle}</h3>
-          <p className="text-app-muted text-sm mt-2">{m.about.eduAguBody}</p>
-        </motion.div>
+        {education.map((entry) => (
+          <motion.div
+            key={entry.id}
+            {...fadeUp(0.55)}
+            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
+          >
+            <h3 className="text-app-text font-semibold">{entry.school[locale]}</h3>
+            <p className="text-app-muted text-sm mt-2">
+              {[entry.degree[locale], formatRange(entry.start, entry.end, locale), entry.grade?.[locale]]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          </motion.div>
+        ))}
       </section>
 
       <section className="max-w-5xl mx-auto mt-12">

@@ -28,10 +28,6 @@ export const en = {
     switchToTr: 'Switch to Turkish',
     switchToEn: 'Switch to English',
   },
-  metrics: [
-    { label: 'Internships', value: '3' },
-    { label: 'Projects shipped', value: '6' },
-  ],
   home: {
     heroGreeting: 'Hi, I am Talha Bahadır Karakoyunlu',
     heroTitle: 'Full-stack software engineer building reliable products end to end.',
@@ -43,15 +39,8 @@ export const en = {
       'I am a recent Computer Engineering graduate ready to tackle new challenges as a junior developer. I focus on owning a product as a whole, from frontend to backend to the cloud it runs on.',
     readMore: 'Read more',
     experienceHeading: 'Experience',
-    expSaTitle: 'SA Tech - Software Developer Intern',
-    expSaBody:
-      'Worked on the frontend, backend, and admin panels of mobile and web apps for courier and restaurant operations, featuring live tracking, REST APIs, and SQL Server.',
-    expAfacTitle: 'AFAC Tech - Computer Vision Intern',
-    expAfacBody:
-      'A YOLOv8-based fire and smoke detection system trained entirely on my home hardware.',
-    expAguTitle: 'AGU - AI Research Intern',
-    expAguBody:
-      'Fine-tuned Qwen2.5 using LoRA to act as a customer support assistant and built a lightweight Gradio interface for testing.',
+    metricInternships: 'Internships',
+    metricProjects: 'Projects',
     featuredHeading: 'Featured Project',
     deepDive: 'Deep Dive',
     viewCaseStudy: 'View project',
@@ -59,8 +48,6 @@ export const en = {
     viewAllProjects: 'View all projects',
     featuredEmpty: 'Featured project will appear here soon.',
     educationHeading: 'Education',
-    eduAguTitle: 'Abdullah Gül University',
-    eduAguBody: 'B.S. Computer Engineering · 09/2021 to 08/2025 · CGPA 3.19 / 4.00',
     ctaTitle: 'Let\'s Work Together',
     ctaBody: 'Feel free to reach out for job opportunities or if you just want to tackle some interesting problems together.',
     getInTouch: 'Get in touch',
@@ -78,27 +65,9 @@ export const en = {
     p2:
       'The initial spark that drew me to this field was my passion for technological gadgets, for which I can thank my father who bought an Atari and a computer for our home when I was just a little kid. However, what kept me on this path was the creative freedom that computer engineering offers. The idea of building large and small programs, complex systems, or games on the internet, that endless horizon ahead of me, is what truly captivated me. I eagerly follow this dynamic ecosystem where brand-new technologies are born every day. As I continuously learn new things, I make sure to stay focused on the core engineering problem at hand. Whether it is a courier infrastructure operating during peak hours, an Arduino project playing the Godfather theme with a buzzer, or a fire detection model running on limited hardware, my goal is always to ensure that everything I build is as optimal, reliable, and solid as possible.',
     experienceHeading: 'Experience',
-    saTitle: 'SA Tech - Software Developer Intern',
-    saItems: [
-      'CallerID: A Flutter app that matches incoming calls with contacts in the database. The most challenging part of the project was normalizing the phone number formats.',
-      'HesapKurye Mobile: A Flutter admin app featuring live courier tracking, AES-256 encrypted credentials, and dynamic pricing within a multi-module codebase. I worked across the frontend, backend, and admin panels.',
-      'HesapKurye API: An ASP.NET MVC backend with token middleware, GeoJSON polygons for delivery zones, and parameterized SQL. I learned firsthand how quickly an untested authentication layer can become a headache.',
-      'HesapPOS-Trendyol Integration: Two-way menu synchronization via the Trendyol batch API with partial failure handling. I managed to get it working despite the outdated integration documentation. It was used to automate menu updates.',
-    ],
-    afacTitle: 'AFAC Tech - Computer Vision Intern',
-    afacDates: 'Aug 2024 - Sep 2024',
-    afacBody:
-      'I developed a fire and smoke detection system, starting with OpenCV for image processing basics, testing with YOLOv5, and ultimately optimizing with YOLOv8 after seeing the performance gap. I integrated an alert mechanism that automatically sends an email notification upon detection. I personally navigated the challenges of training a model on a GPU with tight VRAM constraints. Although I initially started building my own dataset, I realized it made much more sense to switch to Roboflow\'s open-source datasets to balance time and efficiency, so I did exactly that.',
-    afacCta: 'View project',
-    aguTitle: 'AGU - AI Research Intern',
-    aguDates: 'Jun 2025 - Aug 2025 · Asst. Prof. Mehmet Gökhan Bakal',
-    aguBody:
-      'I fine-tuned the Qwen2.5 model using LoRA to act as a customer support bot. I personally managed hardware and software challenges, such as configuring \'bitsandbytes\' on Windows, cleaning problematic datasets, and handling 4-bit model training under strict VRAM limits. I also integrated a Gradio interface into the pipeline to allow for manual testing of the model.',
-    aguCta: 'View project',
+    viewProject: 'View project',
     skillsHeading: 'Skills',
     educationHeading: 'Education',
-    eduAguTitle: 'Abdullah Gül University',
-    eduAguBody: 'B.S. Computer Engineering · 09/2021 to 08/2025 · CGPA 3.19 / 4.00',
     lookingHeading: 'Career Goals',
     lookingBody:
       'I am looking for a full-time software engineering role, and I also want to squeeze in a master\'s degree somewhere along the way. Ultimately, I want to be part of a team where my work is valued.',
@@ -121,8 +90,17 @@ export const en = {
     intro:
       'Below are the works I can share publicly. Due to confidentiality, I cannot share the code for some internship projects developed for clients or research partners here; however, you can find summaries of some of them in the "About" section. Additionally, I am keeping a few of my ongoing personal repositories private for now.',
     featured: 'Featured',
+    filterLabel: 'Filter projects by category',
+    filterAll: 'All',
+    empty: 'No projects in this category yet.',
     viewDetails: 'Details',
     viewDetailsAria: 'View details for {{title}}',
+  },
+  projectCategories: {
+    web: 'Full-stack & web',
+    mobile: 'Mobile',
+    ai: 'AI & ML',
+    research: 'Research',
   },
   projectDetail: {
     notFoundTitle: 'Project not found',

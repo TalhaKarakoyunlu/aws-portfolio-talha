@@ -2,7 +2,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/context/LanguageContext';
 import { interpolate } from '@/locales/interpolate';
-import { getFeaturedProject } from '@/data/projects';
+import { education } from '@/data/education';
+import { experience, sortedExperience } from '@/data/experience';
+import { formatRange } from '@/data/localized';
+import { getFeaturedProject, getProjects } from '@/data/projects';
 import { getResumePath } from '@/data/resume';
 
 const CARD_LIFT =
@@ -13,6 +16,10 @@ const Home = () => {
   const { locale, messages: m } = useLanguage();
   const featuredProject = getFeaturedProject(locale);
   const resumePath = getResumePath(locale);
+  const metrics = [
+    { label: m.home.metricInternships, value: experience.filter((e) => e.kind === 'internship').length },
+    { label: m.home.metricProjects, value: getProjects(locale).length },
+  ];
   const fadeUp = (delay = 0) => ({
     initial: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
     animate: { opacity: 1, y: 0 },
@@ -87,7 +94,7 @@ const Home = () => {
 
       <section id="impact" className="max-w-5xl mx-auto mt-12 scroll-mt-28">
         <div className="grid gap-4 sm:grid-cols-2">
-          {m.metrics.map((metric) => (
+          {metrics.map((metric) => (
             <motion.div
               key={metric.label}
               className={`rounded-xl border border-app-border bg-app-surface p-5 text-center ${CARD_LIFT}`}
@@ -104,24 +111,18 @@ const Home = () => {
           {m.home.experienceHeading}
         </motion.h2>
         <div className="grid gap-4 md:grid-cols-3">
-          <motion.div
-            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-          >
-            <h3 className="text-app-text font-semibold mb-2">{m.home.expSaTitle}</h3>
-            <p className="text-app-muted text-sm">{m.home.expSaBody}</p>
-          </motion.div>
-          <motion.div
-            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-          >
-            <h3 className="text-app-text font-semibold mb-2">{m.home.expAfacTitle}</h3>
-            <p className="text-app-muted text-sm">{m.home.expAfacBody}</p>
-          </motion.div>
-          <motion.div
-            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-          >
-            <h3 className="text-app-text font-semibold mb-2">{m.home.expAguTitle}</h3>
-            <p className="text-app-muted text-sm">{m.home.expAguBody}</p>
-          </motion.div>
+          {sortedExperience().map((entry) => (
+            <motion.div
+              key={entry.id}
+              className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
+            >
+              <h3 className="text-app-text font-semibold">
+                {entry.company[locale]} · {entry.role[locale]}
+              </h3>
+              <p className="text-xs text-app-muted mt-1 mb-2">{formatRange(entry.start, entry.end, locale)}</p>
+              <p className="text-app-muted text-sm">{entry.summary[locale]}</p>
+            </motion.div>
+          ))}
         </div>
       </section>
 
@@ -198,12 +199,19 @@ const Home = () => {
         <motion.h2 {...fadeUp(0.2)} className="text-2xl font-semibold text-app-text mb-6">
           {m.home.educationHeading}
         </motion.h2>
-        <motion.div
-          className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-        >
-          <h3 className="text-app-text font-semibold">{m.home.eduAguTitle}</h3>
-          <p className="text-app-muted text-sm mt-2">{m.home.eduAguBody}</p>
-        </motion.div>
+        {education.map((entry) => (
+          <motion.div
+            key={entry.id}
+            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
+          >
+            <h3 className="text-app-text font-semibold">{entry.school[locale]}</h3>
+            <p className="text-app-muted text-sm mt-2">
+              {[entry.degree[locale], formatRange(entry.start, entry.end, locale), entry.grade?.[locale]]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          </motion.div>
+        ))}
       </section>
 
       <section id="contact" className="max-w-5xl mx-auto mt-16 scroll-mt-28">

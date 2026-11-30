@@ -1,6 +1,6 @@
 // Post-build step: renders every route to static HTML and writes sitemap.xml.
 // Runs after `vite build` (client) and `vite build --ssr src/entry-server.tsx` (server bundle).
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -8,7 +8,24 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
-const { render, routes, siteUrl } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { render, routes, siteUrl, contentProblems, projectImages } = await import(
+  pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
+);
+
+// Fail the build (and so the deploy) on content mistakes rather than shipping them.
+const missingImages = [];
+for (const src of projectImages) {
+  try {
+    await access(path.join(root, 'public', src));
+  } catch {
+    missingImages.push(src);
+  }
+}
+const problems = [...contentProblems, ...missingImages.map((src) => `Image not found in public/: ${src}`)];
+if (problems.length > 0) {
+  console.error(`Content check failed:\n  - ${problems.join('\n  - ')}`);
+  process.exit(1);
+}
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
 
 if (!template.includes('<!--app-head-->') || !template.includes('<!--app-html-->')) {

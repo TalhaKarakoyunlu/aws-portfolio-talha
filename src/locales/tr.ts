@@ -30,10 +30,6 @@ export const tr = {
     switchToTr: 'Türkçeye geç',
     switchToEn: 'İngilizceye geç',
   },
-  metrics: [
-    { label: 'Stajlar', value: '3' },
-    { label: 'Teslim edilen projeler', value: '6' },
-  ],
   home: {
     heroGreeting: 'Merhaba, ben Talha Bahadır Karakoyunlu',
     heroTitle: 'Uçtan uca güvenilir ürünler geliştiren bir full-stack yazılım mühendisiyim.',
@@ -45,15 +41,8 @@ export const tr = {
       'Yeni mezun bir bilgisayar mühendisiyim. Bir junior yazılımcı olarak yeni şeylere atılmaya hazırım. Frontend\'den backend\'e ve buluta kadar bir ürünün tamamını üstlenebilen bir mühendis olmaya odaklanıyorum.',
     readMore: 'Devamını oku',
     experienceHeading: 'Deneyim',
-    expSaTitle: 'SA Tech - Yazılım Geliştirici Stajyeri',
-    expSaBody:
-      'Kurye ve restoran operasyonları için canlı takip, REST API\'ler ve SQL Server içeren mobil ve web uygulamalarının frontend, backend ve yönetim panelleri üzerinde çalıştım.',
-    expAfacTitle: 'AFAC Tech - Bilgisayarlı Görü Stajyeri',
-    expAfacBody:
-      'Evdeki donanımla eğittiğim YOLOv8 tabanlı yangın ve duman tespit sistemi.',
-    expAguTitle: 'AGU - Yapay Zeka Araştırma Stajyeri',
-    expAguBody:
-      'Qwen2.5\'i müşteri destek asistanı olarak davranacak şekilde LoRA ile fine-tune ettim ve test için küçük bir Gradio arayüzü kurdum.',
+    metricInternships: 'Staj',
+    metricProjects: 'Proje',
     featuredHeading: 'Öne Çıkan Proje',
     deepDive: 'Derinlemesine İncele',
     viewCaseStudy: 'Projeyi görüntüle',
@@ -61,8 +50,6 @@ export const tr = {
     viewAllProjects: 'Tüm projeler',
     featuredEmpty: 'Öne çıkan proje yakında burada olacak.',
     educationHeading: 'Eğitim',
-    eduAguTitle: 'Abdullah Gül Üniversitesi',
-    eduAguBody: 'Lisans, Bilgisayar Mühendisliği · 09/2021 - 08/2025 · AGNO 3,19 / 4,00',
     ctaTitle: 'Birlikte Çalışabiliriz',
     ctaBody: 'İş için yazabilirsiniz. Veya beraber ilginç problemlerle uğraşmak isterseniz de ulaşmaktan çekinmeyin.',
     getInTouch: 'İletişime geçin',
@@ -80,27 +67,9 @@ export const tr = {
     p2:
       'Bu alanı seçmemdeki ilk kıvılcım teknolojik aletlere olan tutkumdu, bunun için ben daha küçücükken babamın eve atari ve bilgisayar almasına teşekkür edebilirim. Ancak bu yolda devam etmemi sağlayan asıl şey, bilgisayar mühendisliğinin sunduğu yaratım özgürlüğü oldu. İnternet dünyasında küçüklü büyüklü programlar, karmaşık sistemler veya oyunlar inşa edebilme fikri; yani önümdeki o uçsuz bucaksız ufuk cezbetti beni. Her gün yepyeni teknolojilerin doğduğu bu dinamik ekosistemi hevesle takip ediyorum. Sürekli yeni şeyler öğrenirken bir yandan da masadaki asıl mühendislik problemine odaklanıyorum. İster yoğun saatlerde çalışan bir kurye altyapısı olsun, ister buzzer ile Godfather müziği çalan bir Arduino projesi olsun, ister kısıtlı donanımla çalışan bir yangın tespit modeli olsun, yaptığım her işin olabildiğince optimum, güvenilir ve sağlam temellere dayanmasını hedefliyorum.',
     experienceHeading: 'Deneyim',
-    saTitle: 'SA Tech - Yazılım Geliştirici Stajyeri',
-    saItems: [
-      'CallerID: Gelen aramaları database\'deki kişilerle eşleştiren Flutter uygulaması; projenin beni zorlayan kısmı numaraların formatlarını normalize etmekti.',
-      'HesapKurye Mobile: Canlı kurye takibi, AES-256 ile saklanan kimlik bilgileri ve çok modüllü kod tabanında dinamik fiyatlar içeren Flutter yönetim uygulaması. Frontend, backend ve yönetim panelleri üzerinde çalıştım.',
-      'HesapKurye API: Teslim bölgeleri için GeoJSON çokgenleri ve parametreli SQL ile token ara yazılımlı ASP.NET MVC. Test yazmayı es geçtiğim bir kimlik doğrulama katmanının başıma ne kadar hızlı dert açtığını yaşayarak öğrendim.',
-      'HesapPOS-Trendyol Entegrasyonu: Kısmi hata yönetimiyle Trendyol toplu API üzerinden çift yönlü menü senkronizasyonu; entegrasyon hakkındaki belgeler eski olsa da bir şekilde hallettim. Menü güncellemelerini otomatikleştirmek için kullanıldı.',
-    ],
-    afacTitle: 'AFAC Tech - Bilgisayarlı Görü Stajyeri',
-    afacDates: 'Ağu 2024 - Eyl 2024',
-    afacBody:
-      'Görüntü işleme temellerini OpenCV ile atıp, önce YOLOv5 ile test ettiğim, ardından performansı görünce YOLOv8 ile optimize ettiğim bir yangın ve duman tespit sistemi geliştirdim. Sisteme, tespit anında e-posta ile otomatik bildirim gönderen bir uyarı mekanizması ekledim. Kısıtlı VRAM kapasitesine sahip bir GPU üzerinde model eğitmenin zorluklarını bizzat yönettim. Başlangıçta kendi veri setimi oluştursam da, zaman ve verimlilik dengesini gözeterek Roboflow\'un açık kaynaklı veri setlerine geçiş yapmanın çok daha mantıklı olduğunu gördüm, ve öyle yaptım.',
-    afacCta: 'Projeyi görüntüle',
-    aguTitle: 'AGU - Yapay Zeka Araştırma Stajyeri',
-    aguDates: 'Haz 2025 - Ağu 2025  -  Dr. Öğr. Üyesi Mehmet Gökhan Bakal',
-    aguBody:
-      'Qwen2.5 modelini bir müşteri destek botu olarak çalışacak şekilde LoRA ile fine-tune ettim. Windows ortamında \'bitsandbytes\' yapılandırması, sorunlu veri setlerinin temizlenmesi ve kısıtlı VRAM altında 4-bit model eğitimi gibi donanım/yazılım zorluklarını bizzat yönettim. Modelin manuel olarak test edilebilmesi için de sürece bir Gradio arayüzü entegre ettim.',
-    aguCta: 'Projeyi görüntüle',
+    viewProject: 'Projeyi görüntüle',
     skillsHeading: 'Yetenekler',
     educationHeading: 'Eğitim',
-    eduAguTitle: 'Abdullah Gül Üniversitesi',
-    eduAguBody: 'Lisans, Bilgisayar Mühendisliği · 09/2021 - 08/2025 · AGNO 3,19 / 4,00',
     lookingHeading: 'Kariyer Hedeflerim',
     lookingBody:
       'Tam zamanlı yazılım mühendisliği. Araya bir yere yüksek lisans eğitimimi de sıkıştırmak istiyorum. İleride değer verileceğim bir ekibin parçası olmak istiyorum.',
@@ -123,8 +92,17 @@ export const tr = {
     intro:
       'Aşağıda, genel erişime açık olarak paylaşabildiğim çalışmalarım yer alıyor. Müşteriler veya araştırma ortakları için geliştirdiğim bazı staj projelerine ait kodları gizlilik gereği burada paylaşamıyorum; ancak bazılarının özetlerine "Hakkımda" bölümünden ulaşabilirsiniz. Ayrıca üzerinde çalışmaya devam ettiğim birkaç kişisel repo\'mu da şimdilik kapalı (private) tutuyorum.',
     featured: 'Öne çıkan',
+    filterLabel: 'Projeleri kategoriye göre filtrele',
+    filterAll: 'Tümü',
+    empty: 'Bu kategoride henüz proje yok.',
     viewDetails: 'Ayrıntılar',
     viewDetailsAria: '{{title}} için ayrıntıları görüntüle',
+  },
+  projectCategories: {
+    web: 'Full-stack ve web',
+    mobile: 'Mobil',
+    ai: 'Yapay zeka ve ML',
+    research: 'Araştırma',
   },
   projectDetail: {
     notFoundTitle: 'Proje bulunamadı',
