@@ -38,6 +38,9 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     document.documentElement.lang = locale === 'tr' ? 'tr' : 'en';
+    // index.html hides the Turkish prerender from returning English visitors; the stored
+    // language has been committed by now, so show the page.
+    document.documentElement.classList.remove('locale-pending');
   }, [locale]);
 
   const value = useMemo(

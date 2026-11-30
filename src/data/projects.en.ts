@@ -56,35 +56,36 @@ export const projectsEn: ProjectDetail[] = [
     role: 'Computer Vision Intern',
     timeline: 'Aug 2024 - Sep 2024',
     summary:
-      'I developed a real-time fire and smoke detection system at AFAC Tech. I started the process by laying the image processing fundamentals with OpenCV, and after seeing the performance gap following my YOLOv5 prototypes, I migrated to the YOLOv8 architecture. I successfully optimized the model training on consumer-grade hardware with limited VRAM capacity.',
+      'I developed a real-time fire and smoke detection system at AF/AC Bilişim. I started the process by laying the image processing fundamentals with OpenCV, and after seeing the performance gap following my YOLOv5 prototypes, I migrated to the YOLOv8 architecture. I successfully optimized the model training on consumer-grade hardware with limited VRAM capacity.',
     stack: ['Python', 'YOLOv8', 'YOLOv5', 'OpenCV', 'Roboflow', 'Google Colab', 'NVIDIA CUDA'],
     highlights: [
       { label: 'Peak detection confidence', value: '~90%' },
       { label: 'Operational confidence range', value: '65 - 80%' },
       { label: 'Max training duration', value: '12+ hrs / run' },
-      { label: 'Hardware', value: 'RTX 3060 (99% utilization)' },
+      { label: 'Hardware', value: 'RTX 3060 Laptop (99% load)' },
     ],
     problem:
-      'AFAC Tech needed a cost-effective solution for industrial areas and warehouses that could operate in environments without high-compute GPUs. Since real-time deep learning models typically require immense computational power on edge devices, the core engineering problem here was striking the right balance between accuracy and hardware constraints.',
+      'AF/AC Bilişim needed a cost-effective solution for industrial areas and warehouses that could operate in environments without high-compute GPUs. Since real-time deep learning models typically require immense computational power on edge devices, the core engineering problem here was striking the right balance between accuracy and hardware constraints.',
     approach: [
       'Before moving on to deep learning models, I applied fundamental image processing algorithms (grayscale, blur, edge detection, erosion/dilation, contours) with OpenCV to properly understand the dataset.',
       'I spun up the initial fire prototype using YOLOv5. When I hit speed and accuracy bottlenecks, I ran benchmark tests with YOLOv8 and upgraded the architecture to the more performant version.',
       'I added smoke detection as a second class to the model. I resolved the data imbalance between the fire and smoke classes using strategic data augmentation techniques that wouldn\'t distort the model\'s learning distribution.',
       'To ensure the system wasn\'t just a demo on a screen, I integrated an alert mechanism that immediately sends an email (Gmail) with the captured frame whenever the designated confidence threshold is crossed.',
-      'I started the training sessions on Google Colab since it was free. When I hit the quota limits, I moved the process to my local hardware (RTX 3060); this required adapting Linux/Colab-oriented scripts to a Windows environment and a local CUDA architecture.',
+      'I started the training sessions on Google Colab since it was free. When I hit the quota limits, I moved the process to my own laptop (RTX 3060) and Visual Studio; this required adapting Linux/Colab-oriented scripts to a Windows environment and a local CUDA architecture.',
       'I ran training sessions lasting up to 16 hours with 99% GPU utilization, constantly optimizing parameters to prevent overfitting on just 6 GB of VRAM.',
     ],
     outcome: [
       'A real-time detection model that runs flawlessly on live camera feeds.',
       'Not just a model stuck in a development environment, but an end-to-end system ready for unattended monitoring, capable of sending emails upon detection.',
       'A confidence score of up to 90% in fire detection, with a stable operating performance between 65-80% in daily scenarios depending on environmental conditions.',
-      'A lightweight, optimized architecture ideal for small to medium-sized industrial spaces that doesn\'t require dedicated inference hardware.',
+      'A lightweight setup that needs no dedicated inference hardware: a cost-effective option for small industrial or storage spaces, and it works fine for simpler home use too.',
     ],
     challenges: [
       'The limited diversity of the smoke dataset sourced from Roboflow; I had to carefully tune the boundaries during data augmentation so the model wouldn\'t lose its accuracy.',
       'Running out of my Colab GPU quota mid-project, forcing me to migrate the entire configuration to my local machine without a ready-to-use CUDA environment.',
       'Working with a consumer-grade GPU with limited capacity (6 GB VRAM), which required constant budget/performance optimization regarding batch size and model parameters.',
       'The risk of throwing an entire day away due to a single bad hyperparameter choice during 12-16 hour training runs without an early stopping mechanism.',
+      'At one point I considered renting cloud GPUs, but the whole process could still run locally and I had the time for it, so I kept everything on my own machine.',
       'Realizing that instead of collecting my own dataset from scratch, cleaning and utilizing open-source Roboflow datasets was a much more rational engineering decision in terms of scope and time management.',
     ],
     gallery: [
@@ -135,16 +136,17 @@ export const projectsEn: ProjectDetail[] = [
       'As part of a research project at AGU, there was a need for a customer support-style LLM architecture that could run entirely locally, independent of paid cloud-based APIs. The biggest challenge was maintaining the response quality of a modern AI model while keeping the training and inference processes stable under a strict 6 GB VRAM limit.',
     approach: [
       'I configured the training, inference, and model merging pipelines. I prepared the environment by resolving \'bitsandbytes\' incompatibilities on Windows that initially caused a CPU bottleneck.',
-      'I discarded an insufficient, manually-labeled dataset in favor of the comprehensive Bitext CSV dataset from Kaggle. I wrote a parsing script that fixed broken UTF-8 characters, missing assistant replies, and irregular columns.',
-      'To fit the model into the limited VRAM, I conducted LoRA training using 4-bit quantization, gradient accumulation, and careful learning rates (LR), coupled with FP16/FP32 fallback strategies.',
-      'To prevent faulty parameters from wasting time during multi-day training runs, I implemented quick debugging tests (smoke tests) prior to the long runs.',
-      'To prevent the Gradio test interface from conflicting with the GPU resources during the training process, I configured the UI to run on the CPU by default.',
+      'I first tried to build my own customer support dataset, but it was taking too much time, so I switched to Bitext\'s Customer Support dataset on Kaggle. I wrote a CSV to JSONL script that handles UTF-8 BOM issues, odd column names, and missing assistant replies (filled with template responses).',
+      'To fit the model into the limited VRAM, I ran LoRA training with 4-bit quantization, gradient checkpointing, gradient accumulation and careful learning rates, with a precision fallback from 4-bit to FP16 to FP32.',
+      'To keep faulty parameters from wasting long training runs, I ran short smoke tests first, with fixed seeds and logging so the runs stayed comparable.',
+      'I tried building a UI from scratch first, but it turned out to be more trouble than it was worth, so I switched to Gradio and set it to run on the CPU by default so it would not fight the training run for the GPU.',
     ],
     outcome: [
       'A Qwen2.5 model fine-tuned specifically for customer support scenarios, running entirely on local hardware without external dependencies.',
       'A reusable data preparation pipeline that converts noisy and irregular datasets (CSV) into a clean JSONL format suitable for model training.',
       'A CPU-focused Gradio design that allowed training processes and interface demos to run side-by-side without locking up the hardware.',
-      'Developed a fail-fast practice to avoid the costs of long, unsuccessful training runs.',
+      'Tested on common support scenarios such as cancelling or changing an order, refunds, payment issues, password recovery, order tracking and asking for a human agent.',
+      'Training configs, UI setup and troubleshooting steps documented, so the work can be reproduced and picked up later.',
     ],
     challenges: [
       'The necessity of applying 4-bit quantization to the Qwen2.5 model due to the 6 GB VRAM constraint, forcing aggressive batch sizes that skirted hardware limits.',
@@ -177,7 +179,7 @@ export const projectsEn: ProjectDetail[] = [
     timeline: 'Sep 2024 - Jan 2025',
     summary:
       'I contributed to a bioinformatics capstone project as a researcher. We developed a machine learning data pipeline that performs cancer classification by combining miRNA expression data with KEGG pathway structures. Advisors: Prof. Dr. Burcu Bakir Gungor and Prof. Dr. Malik Yousef.',
-    stack: ['Python', 'R', 'KNIME', 'Random Forest', 'scikit-learn'],
+    stack: ['Python', 'R', 'KNIME', 'Random Forest', 'KEGG', 'miRTarBase'],
     highlights: [
       { label: 'Cancer datasets', value: '12 (GEO)' },
       { label: 'Classification method', value: 'Random Forest' },
@@ -189,13 +191,14 @@ export const projectsEn: ProjectDetail[] = [
     approach: [
       'I wrote Python scripts to download 12 distinct miRNA datasets covering various cancer types from the GEO (Gene Expression Omnibus) platform and applied data preprocessing.',
       'I debugged structural errors in the existing KNIME nodes to ensure the G-S-M (Grouping, Scoring, Modeling) workflow ran flawlessly end-to-end.',
-      'I ran the performance evaluation phase across all 12 datasets and reported the algorithms\' metrics.',
+      'We enriched the KEGG groups with disease associations from miRTarBase, so a broad pathway splits into smaller disease-specific groups, and dropped near-duplicate groups with a Jaccard similarity filter.',
+      'I ran the performance evaluation across all 12 datasets with 10-fold Monte Carlo cross-validation, ranking the groups with robust rank aggregation, and reported the metrics.',
       'I authored the academic capstone report, detailing the applied methodologies, the results obtained, and the biological inferences.',
     ],
     outcome: [
       'A stable data pipeline running smoothly across 12 datasets containing different cancer types, such as lung, breast, gastric, and esophageal cancer.',
-      'A successful AUC score above 0.99 and classification accuracies reaching up to 96% across multiple datasets.',
-      'The ability to reduce hundreds of features down to fewer than 10 miRNAs without compromising model performance, thanks to KEGG-based disease grouping.',
+      'An AUC score above 0.99 and accuracy of around 97% on the lung cancer dataset.',
+      'With disease-based grouping, hundreds of features went down to fewer than 10 miRNAs in some cases. Accuracy dropped a little, but the feature sets became far easier to interpret.',
     ],
     challenges: [
       'The necessity of undergoing a serious debugging process before starting the actual analyses, due to faulty nodes in the inherited KNIME workflow.',
@@ -285,7 +288,7 @@ export const projectsEn: ProjectDetail[] = [
     timeline: 'Jun 2023 (Abdullah Gül University)',
     summary:
       'A full-stack web music app backed by the Spotify infrastructure. It is a platform with a custom interface where users can log in with their Spotify accounts to browse artists and tracks, manage playlists, and search across 6 different content types.',
-    stack: ['HTML', 'CSS', 'Bootstrap 5', 'JavaScript', 'Node.js', 'Express.js', 'EJS', 'Spotify API'],
+    stack: ['HTML', 'CSS', 'Bootstrap 5', 'JavaScript', 'Node.js', 'Express.js', 'EJS', 'Axios', 'Spotify API'],
     highlights: [
       { label: 'Team size', value: '3 members' },
       { label: 'Authentication', value: 'Spotify OAuth 2.0' },
@@ -293,7 +296,7 @@ export const projectsEn: ProjectDetail[] = [
       { label: 'Architecture', value: 'Server-side rendering (EJS)' },
     ],
     problem:
-      'For our coursework, we were tasked with designing an end-to-end full-stack web application. We chose to develop a custom Spotify interface; this required us to complete OAuth 2.0 security standards, server-side rendering (SSR) without a modern framework, and a real-time API integration within a strict deadline.',
+      'For our Software Engineering course (COMP 202), we were tasked with designing an end-to-end full-stack web application. We chose to develop a custom Spotify interface; this required us to complete OAuth 2.0 security standards, server-side rendering (SSR) without a modern framework, and a real-time API integration within a strict deadline.',
     approach: [
       'After a detailed review of the documentation, we opted for the Spotify API over YouTube Music because it offered clearer examples and better-supported endpoints within the JavaScript ecosystem.',
       'We managed all authorization processes (OAuth flow, token exchange, and accessing profile/playlist data) on the server side using Node.js and Express.js.',
@@ -304,7 +307,7 @@ export const projectsEn: ProjectDetail[] = [
     outcome: [
       'A stable web platform featuring user profile management, public/private playlist synchronization, and playback controls.',
       'A consistent and custom user interface that scales flawlessly across different screen sizes.',
-      'Analyzing conditions caused by Spotify API limitations (such as the Premium account requirement for full playback features) and documenting them in the project files.',
+      'Analyzing conditions caused by Spotify API limitations (playback needs a Spotify Premium account and an open Spotify app on the device) and documenting them in the project files.',
     ],
     challenges: [
       'Building a secure OAuth token refresh and re-authorization infrastructure on Express.js without using a pre-built authentication library like Passport.js.',

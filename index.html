@@ -20,12 +20,16 @@
     })();
   </script>
   <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <style>.locale-pending #root{visibility:hidden;animation:locale-reveal 0s 1.5s forwards}@keyframes locale-reveal{to{visibility:visible}}</style>
   <script>
     (function () {
       try {
         var stored = localStorage.getItem('locale');
         var lang = stored === 'en' ? 'en' : 'tr';
         document.documentElement.lang = lang;
+        // The static HTML is Turkish. Hide it for returning English visitors until React has
+        // rendered English (main.tsx removes the class); the CSS reveals it anyway after 1.5s.
+        if (lang === 'en') document.documentElement.classList.add('locale-pending');
       } catch (_) {
         document.documentElement.lang = 'tr';
       }

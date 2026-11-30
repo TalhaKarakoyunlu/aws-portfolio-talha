@@ -27,29 +27,32 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'sa-tech',
     kind: 'internship',
-    company: { en: 'SA Tech', tr: 'SA Tech' },
+    company: { en: 'SA Yazılım', tr: 'SA Yazılım' },
     role: {
       en: 'Software Developer Intern',
       tr: 'Yazılım Geliştirici Stajyeri',
     },
     start: '2025-02',
     end: '2025-06',
+    note: { en: 'Kayseri Teknopark', tr: 'Kayseri Teknopark' },
     summary: {
       en: 'Worked on the frontend, backend, and admin panels of mobile and web apps for courier and restaurant operations, featuring live tracking, REST APIs, and SQL Server.',
       tr: 'Kurye ve restoran operasyonları için canlı takip, REST API\'ler ve SQL Server içeren mobil ve web uygulamalarının frontend, backend ve yönetim panelleri üzerinde çalıştım.',
     },
     details: {
       en: [
-        'CallerID: A Flutter app that matches incoming calls with contacts in the database. The most challenging part of the project was normalizing the phone number formats.',
-        'HesapKurye Mobile: A Flutter admin app featuring live courier tracking, AES-256 encrypted credentials, and dynamic pricing within a multi-module codebase. I worked across the frontend, backend, and admin panels.',
-        'HesapKurye API: An ASP.NET MVC backend with token middleware, GeoJSON polygons for delivery zones, and parameterized SQL. I learned firsthand how quickly an untested authentication layer can become a headache.',
-        'HesapPOS-Trendyol Integration: Two-way menu synchronization via the Trendyol batch API with partial failure handling. I managed to get it working despite the outdated integration documentation. It was used to automate menu updates.',
+        'CallerID: A Flutter app that matches incoming calls with saved contacts and passes the caller to HesapKurye or HesapPOS. The most challenging part was normalizing the phone number formats. A coworker reported using it to land higher-value contracts.',
+        'HesapKurye Mobile: A Flutter admin app featuring live courier tracking, AES-256 encrypted credentials, and dynamic pricing within a multi-module codebase. I worked across the frontend, backend, and admin panels. It is now in closed beta and is set to replace the old web dashboard.',
+        'HesapKurye API: An ASP.NET MVC backend with token middleware, GeoJSON polygons for delivery zones, and parameterized SQL. I also moved slow permission triggers out of SQL and into C# service classes. I learned firsthand how quickly an untested authentication layer can become a headache.',
+        'HesapPOS-Trendyol Integration: Two-way menu synchronization via the Trendyol batch API with partial failure handling. I managed to get it working despite the outdated integration documentation. Bulk updates cut the manual work by nearly 90%.',
+        'Receipt App (prototype): A Flutter OCR app that reads Turkish receipts with Google Cloud Vision and sends them to HesapKurye as structured JSON.',
       ],
       tr: [
-        'CallerID: Gelen aramaları database\'deki kişilerle eşleştiren Flutter uygulaması; projenin beni zorlayan kısmı numaraların formatlarını normalize etmekti.',
-        'HesapKurye Mobile: Canlı kurye takibi, AES-256 ile saklanan kimlik bilgileri ve çok modüllü kod tabanında dinamik fiyatlar içeren Flutter yönetim uygulaması. Frontend, backend ve yönetim panelleri üzerinde çalıştım.',
-        'HesapKurye API: Teslim bölgeleri için GeoJSON çokgenleri ve parametreli SQL ile token ara yazılımlı ASP.NET MVC. Test yazmayı es geçtiğim bir kimlik doğrulama katmanının başıma ne kadar hızlı dert açtığını yaşayarak öğrendim.',
-        'HesapPOS-Trendyol Entegrasyonu: Kısmi hata yönetimiyle Trendyol toplu API üzerinden çift yönlü menü senkronizasyonu; entegrasyon hakkındaki belgeler eski olsa da bir şekilde hallettim. Menü güncellemelerini otomatikleştirmek için kullanıldı.',
+        'CallerID: Gelen aramaları kayıtlı kişilerle eşleştirip arayanı HesapKurye\'ye ya da HesapPOS\'a ileten Flutter uygulaması; projenin beni zorlayan kısmı numaraların formatlarını normalize etmekti. Sonradan bir iş arkadaşım bu uygulamayı kullanarak daha yüksek bedelli sözleşmeler kapattığını söyledi.',
+        'HesapKurye Mobile: Canlı kurye takibi, AES-256 ile saklanan kimlik bilgileri ve çok modüllü kod tabanında dinamik fiyatlar içeren Flutter yönetim uygulaması. Frontend, backend ve yönetim panelleri üzerinde çalıştım. Şu an kapalı betada ve eski web panelinin yerini alacak.',
+        'HesapKurye API: Teslim bölgeleri için GeoJSON çokgenleri ve parametreli SQL ile token ara yazılımlı ASP.NET MVC. Yavaşlatan yetki trigger\'larını da SQL\'den çıkarıp C# servis sınıflarına taşıdım. Test yazmayı es geçtiğim bir kimlik doğrulama katmanının başıma ne kadar hızlı dert açtığını yaşayarak öğrendim.',
+        'HesapPOS-Trendyol Entegrasyonu: Kısmi hata yönetimiyle Trendyol toplu API üzerinden çift yönlü menü senkronizasyonu; entegrasyon hakkındaki belgeler eski olsa da bir şekilde hallettim. Toplu güncellemeler manuel işi yaklaşık %90 azalttı.',
+        'Fiş Uygulaması (prototip): Türkçe fişleri Google Cloud Vision ile okuyup HesapKurye\'ye yapılandırılmış JSON olarak gönderen Flutter OCR uygulaması.',
       ],
     },
   },
@@ -84,7 +87,7 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'afac-tech',
     kind: 'internship',
-    company: { en: 'AFAC Tech', tr: 'AFAC Tech' },
+    company: { en: 'AF/AC Bilişim', tr: 'AF/AC Bilişim' },
     role: {
       en: 'Computer Vision Intern',
       tr: 'Bilgisayarlı Görü Stajyeri',
@@ -104,6 +107,29 @@ export const experience: ExperienceEntry[] = [
       ],
     },
     projectSlug: 'fire-detection',
+  },
+  {
+    id: 'outlier',
+    kind: 'contract',
+    company: { en: 'Outlier.AI', tr: 'Outlier.AI' },
+    role: {
+      en: 'Independent Contractor',
+      tr: 'Bağımsız Yüklenici',
+    },
+    start: '2024-07',
+    summary: {
+      en: 'Evaluating and ranking AI-generated responses for correctness, consistency and quality, remotely and alongside my other work.',
+      tr: 'Yapay zekanın ürettiği yanıtları doğruluk, tutarlılık ve kaliteye göre değerlendirip sıralıyorum; uzaktan ve diğer işlerimle paralel yürüyor.',
+    },
+    details: {
+      en: [
+        'I review prompt-response pairs across a wide range of topics and rank model completions against detailed quality guidelines, in a production-oriented workflow with strict annotation standards.',
+      ],
+      tr: [
+        'Çok çeşitli konulardaki istem-yanıt (prompt-response) çiftlerini inceliyor, model çıktılarını ayrıntılı kalite yönergelerine göre sıralıyorum; katı etiketleme standartları olan, prodüksiyona yönelik bir iş akışı.',
+      ],
+    },
+    note: { en: 'Remote', tr: 'Uzaktan' },
   },
 ];
 

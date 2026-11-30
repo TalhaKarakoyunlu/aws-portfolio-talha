@@ -5,7 +5,7 @@ export const tr = {
     siteName: 'Talha Bahadır Karakoyunlu',
     aboutTitle: 'Hakkımda',
     aboutDescription:
-      'Full-stack yazılım mühendisi Talha Bahadır Karakoyunlu: geçmişi, staj deneyimleri, yetenekleri ve eğitimi.',
+      'Full-stack yazılım mühendisi Talha Bahadır Karakoyunlu: geçmişi, iş deneyimi, yetenekleri ve eğitimi.',
     projectsTitle: 'Projeler',
     projectsDescription:
       'Full-stack web, mobil ve yapay zeka projeleri: problem, yaklaşım, sonuç ve yol boyunca karşılaşılan kısıtlar.',

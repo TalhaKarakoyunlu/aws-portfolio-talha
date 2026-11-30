@@ -3,7 +3,7 @@ export const en = {
     siteName: 'Talha Bahadır Karakoyunlu',
     aboutTitle: 'About',
     aboutDescription:
-      'Background, internship experience, skills and education of Talha Bahadır Karakoyunlu, full-stack software engineer.',
+      'Background, work experience, skills and education of Talha Bahadır Karakoyunlu, full-stack software engineer.',
     projectsTitle: 'Projects',
     projectsDescription:
       'Case studies across full-stack web, mobile and AI work: problem, approach, outcome and the constraints along the way.',
