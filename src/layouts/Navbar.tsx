@@ -1,123 +1,109 @@
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { FaEnvelope, FaGlobe, FaGithub, FaLinkedin, FaMoon, FaSun } from 'react-icons/fa';
+import { useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { FaBars, FaGithub, FaLinkedin, FaMoon, FaSun, FaTimes } from 'react-icons/fa';
+import { Container } from '@/components/ui';
 import { useLanguage } from '@/context/LanguageContext';
-
-const MotionNav = motion.nav;
+import { contact } from '@/data/profile';
+import type { Locale } from '@/locales/types';
 
 type NavbarProps = {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 };
 
+const iconButton =
+  'inline-flex h-10 w-10 items-center justify-center rounded-lg text-app-subtle transition-colors hover:bg-app-surface hover:text-app-heading';
+
 const Navbar = ({ theme, onToggleTheme }: NavbarProps) => {
   const { locale, setLocale, messages: m } = useLanguage();
+  const { pathname } = useLocation();
+  // The menu belongs to the page it was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
 
-  const localeBtnClass =
-    'inline-flex min-h-8 min-w-[2.25rem] shrink-0 items-center justify-center rounded-full px-2 text-sm font-semibold leading-none tracking-wide transition-colors';
+  const links = [
+    { to: '/projects', label: m.nav.projects },
+    { to: '/about', label: m.nav.about },
+    { to: '/contact', label: m.nav.contact },
+  ];
+
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `transition-colors hover:text-app-heading ${isActive ? 'text-app-heading' : 'text-app-muted'}`;
+
+  const localeButton = (value: Locale, label: string, aria: string) => (
+    <button
+      type="button"
+      onClick={() => setLocale(value)}
+      aria-pressed={locale === value}
+      aria-label={aria}
+      className={`h-8 rounded-md px-2 font-mono text-xs transition-colors ${
+        locale === value ? 'bg-app-border text-app-heading' : 'text-app-subtle hover:text-app-heading'
+      }`}
+    >
+      {label}
+    </button>
+  );
+
+  const controls = (
+    <>
+      <div className="flex items-center rounded-lg border border-app-border p-0.5">
+        {localeButton('tr', 'TR', m.nav.switchToTr)}
+        {localeButton('en', 'EN', m.nav.switchToEn)}
+      </div>
+      <button type="button" onClick={onToggleTheme} aria-label={m.nav.toggleTheme} className={iconButton}>
+        {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
+      </button>
+      <a href={contact.github} target="_blank" rel="noreferrer" aria-label={m.nav.github} className={iconButton}>
+        <FaGithub aria-hidden="true" className="text-lg" />
+      </a>
+      <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label={m.nav.linkedin} className={iconButton}>
+        <FaLinkedin aria-hidden="true" className="text-lg" />
+      </a>
+    </>
+  );
 
   return (
-    <MotionNav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8 }}
-      className="fixed top-0 left-0 w-full z-50 px-6 py-4 flex flex-wrap gap-4 justify-between items-center backdrop-blur-md bg-app-bg/70 border-b border-app-border"
-    >
-      <Link
-        to="/"
-        className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent"
-      >
-        Talha.dev
-      </Link>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-app-border bg-app-bg/80 backdrop-blur-md">
+      <Container className="flex h-16 items-center justify-between gap-6">
+        <Link to="/" className="font-mono text-[15px] font-medium tracking-tight text-app-heading">
+          talha<span className="text-app-accent">.</span>karakoyunlu
+        </Link>
 
-      <div className="flex flex-wrap items-center gap-6 text-sm text-app-muted">
-        <Link to="/" className="hover:text-app-text transition-colors">
-          {m.nav.home}
-        </Link>
-        <Link to="/about" className="hover:text-app-text transition-colors">
-          {m.nav.about}
-        </Link>
-        <Link to="/projects" className="hover:text-app-text transition-colors">
-          {m.nav.projects}
-        </Link>
-        <Link to="/contact" className="hover:text-app-text transition-colors">
-          {m.nav.contact}
-        </Link>
-      </div>
+        <nav aria-label="Primary" className="hidden items-center gap-8 text-sm md:flex">
+          {links.map((link) => (
+            <NavLink key={link.to} to={link.to} className={navLinkClass}>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
 
-      <div className="flex items-center gap-2 text-app-muted">
-        <div className="flex items-center rounded-full border border-app-border bg-app-surface p-0.5">
-          <button
-            type="button"
-            onClick={() => setLocale('tr')}
-            className={`${localeBtnClass} ${
-              locale === 'tr'
-                ? 'bg-app-accent/15 text-app-text'
-                : 'text-app-muted hover:text-app-text'
-            }`}
-            aria-label={m.nav.switchToTr}
-            aria-pressed={locale === 'tr'}
-          >
-            TR
-          </button>
-          <button
-            type="button"
-            onClick={() => setLocale('en')}
-            className={`${localeBtnClass} ${
-              locale === 'en'
-                ? 'bg-app-accent/15 text-app-text'
-                : 'text-app-muted hover:text-app-text'
-            }`}
-            aria-label={m.nav.switchToEn}
-            aria-pressed={locale === 'en'}
-          >
-            EN
-          </button>
-        </div>
+        <div className="hidden items-center gap-1 md:flex">{controls}</div>
+
         <button
           type="button"
-          onClick={onToggleTheme}
-          className="inline-flex items-center justify-center rounded-full border border-app-border bg-app-surface p-2 text-app-text hover:bg-app-surface transition-colors"
-          aria-label={m.nav.toggleTheme}
+          className={`${iconButton} md:hidden`}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? m.nav.closeMenu : m.nav.openMenu}
+          onClick={() => setOpenOn(open ? null : pathname)}
         >
-          {theme === 'dark' ? <FaSun /> : <FaMoon />}
+          {open ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
         </button>
-        <a
-          href="https://github.com/TalhaKarakoyunlu"
-          target="_blank"
-          rel="noreferrer"
-          className="hover:text-app-accent transition-colors text-xl"
-          aria-label={m.nav.github}
-        >
-          <FaGithub />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/talhakarakoyunlu"
-          target="_blank"
-          rel="noreferrer"
-          className="hover:text-app-accent transition-colors text-xl"
-          aria-label={m.nav.linkedin}
-        >
-          <FaLinkedin />
-        </a>
-        <a
-          href="https://TalhaKarakoyunlu.com"
-          target="_blank"
-          rel="noreferrer"
-          className="hover:text-app-accent transition-colors text-xl"
-          aria-label={m.nav.portfolioSite}
-        >
-          <FaGlobe />
-        </a>
-        <a
-          href="mailto:karakoyunlutalha34@gmail.com"
-          className="hover:text-app-accent transition-colors text-xl"
-          aria-label={m.nav.email}
-        >
-          <FaEnvelope />
-        </a>
-      </div>
-    </MotionNav>
+      </Container>
+
+      {open ? (
+        <div id="mobile-menu" className="border-t border-app-border bg-app-bg md:hidden">
+          <Container className="flex flex-col gap-1 py-4">
+            {links.map((link) => (
+              <NavLink key={link.to} to={link.to} className={(state) => `${navLinkClass(state)} py-3 text-base`}>
+                {link.label}
+              </NavLink>
+            ))}
+            <div className="mt-3 flex flex-wrap items-center gap-1 border-t border-app-border pt-4">{controls}</div>
+          </Container>
+        </div>
+      ) : null}
+    </header>
   );
 };
 

@@ -1,257 +1,178 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import type { CSSProperties } from 'react';
+import ProjectCard from '@/components/ProjectCard';
+import {
+  ButtonAnchor,
+  ButtonLink,
+  Container,
+  MonoLabel,
+  Reveal,
+  SectionHeading,
+  TextLink,
+  TimelineRow,
+} from '@/components/ui';
 import { useLanguage } from '@/context/LanguageContext';
-import { interpolate } from '@/locales/interpolate';
-import { getFeaturedProject } from '@/data/projects';
+import { education } from '@/data/education';
+import { experience, sortedExperience } from '@/data/experience';
+import { formatRange } from '@/data/localized';
+import { contact, skillGroups } from '@/data/profile';
+import { getProjects } from '@/data/projects';
 import { getResumePath } from '@/data/resume';
 
-const CARD_LIFT =
-  'transition-transform duration-200 ease-out hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 motion-reduce:transition-none';
+const HOME_PROJECT_COUNT = 3;
+
+/**
+ * Staggered entrance for the hero's secondary elements. CSS-only, and never on the headline or
+ * lead paragraph: those are the LCP candidates and must paint with the prerendered HTML.
+ */
+const enter = (step: number): { className: string; style: CSSProperties } => ({
+  className: 'animate-fade-up motion-reduce:animate-none',
+  style: { animationDelay: `${step * 80}ms` },
+});
 
 const Home = () => {
-  const shouldReduceMotion = useReducedMotion();
   const { locale, messages: m } = useLanguage();
-  const featuredProject = getFeaturedProject(locale);
-  const resumePath = getResumePath(locale);
-  const fadeUp = (delay = 0) => ({
-    initial: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
-    animate: { opacity: 1, y: 0 },
-    transition: { delay, duration: 0.6 },
-  });
+  const projects = getProjects(locale);
+  // Featured project first, then the newest others.
+  const selected = [
+    ...projects.filter((project) => project.featured),
+    ...projects.filter((project) => !project.featured),
+  ].slice(0, HOME_PROJECT_COUNT);
+  const graduation = education[0];
+
+  type Stat = { label: string; value: string | number };
+  const stats: Stat[] = [
+    { label: m.home.statInternships, value: experience.filter((entry) => entry.kind === 'internship').length },
+    { label: m.home.statProjects, value: projects.length },
+    { label: m.home.statLayers, value: m.home.statLayersValue },
+  ];
+  if (graduation?.end) {
+    stats.push({ label: m.home.statEducation, value: `${graduation.shortName[locale]} · ${graduation.end.slice(0, 4)}` });
+  }
 
   return (
-    <main id="top" className="min-h-screen px-4 pt-28 pb-24">
-      <section id="hero" className="max-w-6xl mx-auto scroll-mt-28">
-        <div className="grid gap-12 md:grid-cols-[1.2fr_0.8fr] items-center">
-          <div>
-            <motion.h2
-              {...fadeUp(0.4)}
-              className="text-app-accent font-mono text-lg mb-4"
-            >
-              {m.home.heroGreeting}
-            </motion.h2>
-
-            <motion.h1
-              {...fadeUp(0.6)}
-              className="text-5xl md:text-7xl font-bold text-app-text mb-6 tracking-tight"
-            >
-              {m.home.heroTitle}
-            </motion.h1>
-
-            <motion.div
-              {...fadeUp(1.1)}
-              className="mt-8 flex flex-wrap gap-4"
-            >
-              <a
-                href={resumePath}
-                download
-                className="px-6 py-3 border border-app-accent text-app-accent rounded hover:bg-app-surface/80 transition-colors"
-              >
-                {m.home.downloadResume}
-              </a>
-              <Link
-                to="/contact"
-                className="px-6 py-3 border border-app-border text-app-text rounded hover:bg-app-surface transition-colors"
-              >
-                {m.home.contactMe}
-              </Link>
-            </motion.div>
+    <main id="top">
+      <section className="relative overflow-hidden border-b border-app-border">
+        <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
+        <Container className="relative pb-20 pt-36 md:pb-24 md:pt-44">
+          <div style={enter(0).style} className={`${enter(0).className} flex flex-wrap items-center gap-3`}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-app-border-strong px-3 py-1.5 font-mono text-xs text-app-muted">
+              <span aria-hidden="true" className="h-[7px] w-[7px] rounded-full bg-app-ok" />
+              {m.home.heroStatus}
+            </span>
+            <MonoLabel className="text-[13px]">{m.home.heroRole}</MonoLabel>
           </div>
 
-          <div className="flex justify-center">
-            <div className="rounded-2xl border border-app-border bg-app-surface p-4 text-center">
-              <img
-                src="/Talha_photo.webp"
-                alt={m.home.photoAlt}
-                className="w-72 h-72 object-cover mx-auto rounded-xl"
-              />
-            </div>
+          <h1
+            className={`mt-8 max-w-5xl text-[2.75rem] font-semibold leading-[1.04] tracking-[-0.035em] text-app-heading sm:text-6xl lg:text-[4.75rem]`}
+          >
+            {m.home.heroTitle}
+          </h1>
+
+          <p
+            className={`mt-8 max-w-2xl text-lg leading-relaxed text-app-muted md:text-[19px]`}
+          >
+            {m.home.heroLead}
+          </p>
+
+          <div style={enter(3).style} className={`${enter(3).className} mt-10 flex flex-wrap gap-3`}>
+            <ButtonLink to="/projects">{m.home.primaryCta}</ButtonLink>
+            <ButtonAnchor variant="secondary" href={getResumePath(locale)} download>
+              {m.home.resumeCta}
+            </ButtonAnchor>
           </div>
-        </div>
-      </section>
 
-      <section id="about" className="max-w-5xl mx-auto mt-20 scroll-mt-28">
-        <motion.h2 {...fadeUp(0.1)} className="text-2xl font-semibold text-app-text mb-4">
-          {m.home.aboutHeading}
-        </motion.h2>
-        <p className="text-app-muted leading-relaxed">{m.home.aboutTeaser}</p>
-        <div className="mt-5">
-          <Link
-            to="/about"
-            className="inline-flex items-center justify-center px-4 py-2 border border-app-border text-app-text rounded hover:bg-app-surface transition-colors text-sm"
+          <dl
+            style={enter(4).style}
+            className={`${enter(4).className} mt-16 grid grid-cols-2 border-l border-t border-app-border lg:grid-cols-4`}
           >
-            {m.home.readMore}
-          </Link>
-        </div>
-      </section>
-
-      <section id="impact" className="max-w-5xl mx-auto mt-12 scroll-mt-28">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {m.metrics.map((metric) => (
-            <motion.div
-              key={metric.label}
-              className={`rounded-xl border border-app-border bg-app-surface p-5 text-center ${CARD_LIFT}`}
-            >
-              <div className="text-2xl font-semibold text-app-text">{metric.value}</div>
-              <div className="text-sm text-app-muted mt-1">{metric.label}</div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <section id="experience" className="max-w-5xl mx-auto mt-16 scroll-mt-28">
-        <motion.h2 {...fadeUp(0.15)} className="text-2xl font-semibold text-app-text mb-6">
-          {m.home.experienceHeading}
-        </motion.h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          <motion.div
-            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-          >
-            <h3 className="text-app-text font-semibold mb-2">{m.home.expSaTitle}</h3>
-            <p className="text-app-muted text-sm">{m.home.expSaBody}</p>
-          </motion.div>
-          <motion.div
-            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-          >
-            <h3 className="text-app-text font-semibold mb-2">{m.home.expAfacTitle}</h3>
-            <p className="text-app-muted text-sm">{m.home.expAfacBody}</p>
-          </motion.div>
-          <motion.div
-            className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-          >
-            <h3 className="text-app-text font-semibold mb-2">{m.home.expAguTitle}</h3>
-            <p className="text-app-muted text-sm">{m.home.expAguBody}</p>
-          </motion.div>
-        </div>
-      </section>
-
-      <section id="projects" className="max-w-6xl mx-auto mt-16 scroll-mt-28">
-        <div className="flex items-center justify-between mb-6">
-          <motion.h2 {...fadeUp(0.2)} className="text-2xl font-semibold text-app-text">
-            {m.home.featuredHeading}
-          </motion.h2>
-          <span className="text-sm text-app-muted">{m.home.deepDive}</span>
-        </div>
-        {featuredProject ? (
-          <motion.div
-            className={`relative rounded-2xl border border-app-border bg-app-surface p-6 focus-within:ring-2 focus-within:ring-app-accent/40 ${CARD_LIFT}`}
-          >
-            <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr] items-center">
-              <div>
-                <h3 className="text-xl font-semibold text-app-text">{featuredProject.title}</h3>
-                <p className="text-sm text-app-muted mt-2">{featuredProject.summary}</p>
-                <div className="flex flex-wrap gap-2 text-xs text-app-text mt-4">
-                  {featuredProject.stack.map((item) => (
-                    <span
-                      key={item}
-                      className="px-3 py-1 rounded-full border border-app-border bg-app-bg/60"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-5 flex flex-wrap gap-3 text-sm">
-                  <Link
-                    to={`/projects/${featuredProject.slug}`}
-                    aria-label={interpolate(m.home.viewCaseStudyAria, {
-                      title: featuredProject.title,
-                    })}
-                    className="px-4 py-2 border border-app-accent text-app-accent rounded hover:bg-app-surface transition-colors after:absolute after:inset-0 after:content-[''] after:rounded-2xl focus:outline-none"
-                  >
-                    {m.home.viewCaseStudy}
-                  </Link>
-                </div>
+            {stats.map((stat) => (
+              <div key={stat.label} className="border-b border-r border-app-border bg-app-bg/60 px-5 py-5 md:px-6">
+                <dt className="font-mono text-xs text-app-subtle">{stat.label}</dt>
+                <dd className="mt-1.5 text-xl font-semibold tracking-tight text-app-heading md:text-2xl">
+                  {stat.value}
+                </dd>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {featuredProject.gallery.slice(0, 2).map((image) => (
-                  <div
-                    key={image.src}
-                    className="rounded-xl border border-app-border bg-app-bg/60 p-3"
-                  >
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      className="w-full h-32 object-cover rounded-lg"
-                    />
-                    <p className="text-xs text-app-muted mt-2">{image.caption}</p>
-                  </div>
-                ))}
-              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
+      <section id="work" className="scroll-mt-16 border-b border-app-border py-20 md:py-24">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              index="01"
+              title={m.home.workHeading}
+              action={<TextLink to="/projects">{m.home.allProjects} ({projects.length})</TextLink>}
+            />
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {selected.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
             </div>
-          </motion.div>
-        ) : (
-          <div className="rounded-2xl border border-app-border bg-app-surface p-6 text-app-muted">
-            {m.home.featuredEmpty}
-          </div>
-        )}
-        <div className="mt-6 flex flex-wrap gap-4">
-          <Link
-            to="/projects"
-            className="px-4 py-2 border border-app-accent text-app-accent rounded hover:bg-app-surface transition-colors text-sm"
-          >
-            {m.home.viewAllProjects}
-          </Link>
-        </div>
+          </Reveal>
+        </Container>
       </section>
 
-      <section id="education" className="max-w-5xl mx-auto mt-16 scroll-mt-28">
-        <motion.h2 {...fadeUp(0.2)} className="text-2xl font-semibold text-app-text mb-6">
-          {m.home.educationHeading}
-        </motion.h2>
-        <motion.div
-          className={`rounded-xl border border-app-border bg-app-surface p-5 ${CARD_LIFT}`}
-        >
-          <h3 className="text-app-text font-semibold">{m.home.eduAguTitle}</h3>
-          <p className="text-app-muted text-sm mt-2">{m.home.eduAguBody}</p>
-        </motion.div>
+      <section id="experience" className="scroll-mt-16 border-b border-app-border py-20 md:py-24">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              index="02"
+              title={m.home.experienceHeading}
+              action={<TextLink to="/about">{m.home.moreAboutMe}</TextLink>}
+            />
+            <div className="border-t border-app-border">
+              {sortedExperience().map((entry) => (
+                <TimelineRow key={entry.id} label={formatRange(entry.start, entry.end, locale)}>
+                  <h3 className="text-lg font-semibold text-app-heading">
+                    {entry.company[locale]} · {entry.role[locale]}
+                  </h3>
+                  <p className="mt-2 max-w-3xl leading-relaxed text-app-muted">{entry.summary[locale]}</p>
+                </TimelineRow>
+              ))}
+            </div>
+          </Reveal>
+        </Container>
       </section>
 
-      <section id="contact" className="max-w-5xl mx-auto mt-16 scroll-mt-28">
-        <motion.div
-          {...fadeUp(0.2)}
-          className="rounded-2xl border border-app-border bg-app-surface p-8 text-center"
-        >
-          <h2 className="text-2xl font-semibold text-app-text">{m.home.ctaTitle}</h2>
-          <p className="text-app-muted mt-3">{m.home.ctaBody}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <Link
-              to="/contact"
-              className="px-6 py-3 border border-app-accent text-app-accent rounded hover:bg-app-surface transition-colors"
-            >
-              {m.home.getInTouch}
-            </Link>
-          </div>
-        </motion.div>
+      <section id="stack" className="scroll-mt-16 border-b border-app-border py-20 md:py-24">
+        <Container>
+          <Reveal>
+            <SectionHeading index="03" title={m.home.stackHeading} />
+            <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+              {skillGroups.map((group) => (
+                <div key={group.id}>
+                  <MonoLabel>{group.label[locale]}</MonoLabel>
+                  <ul className="mt-3 space-y-1.5 text-[15px] text-app-text">
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </Container>
       </section>
 
-      <footer className="max-w-6xl mx-auto mt-16 border-t border-app-border pt-8 text-sm text-app-muted">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <span>{m.home.footerQuickLinks}</span>
-          <div className="flex flex-wrap gap-4">
+      <section id="contact" className="scroll-mt-16 py-24 md:py-32">
+        <Container>
+          <Reveal className="flex flex-col items-start gap-6">
+            <span className="font-mono text-[13px] text-app-accent">04 · {m.home.contactKicker}</span>
+            <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-app-heading md:text-[3.5rem]">
+              {m.home.contactTitle}
+            </h2>
+            <p className="max-w-xl text-lg text-app-muted">{m.home.contactBody}</p>
             <a
-              href="mailto:karakoyunlutalha34@gmail.com"
-              className="hover:text-app-text transition-colors"
+              href={`mailto:${contact.email}`}
+              className="break-all font-mono text-lg text-app-heading underline decoration-app-border-strong underline-offset-[6px] transition-colors hover:decoration-app-accent md:text-xl"
             >
-              {m.home.footerEmail}
+              {contact.email}
             </a>
-            <a
-              href={resumePath}
-              download
-              className="hover:text-app-text transition-colors"
-            >
-              {m.home.footerResume}
-            </a>
-            <a
-              href="https://github.com/TalhaKarakoyunlu"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-app-text transition-colors"
-            >
-              {m.home.footerGithub}
-            </a>
-          </div>
-        </div>
-      </footer>
+          </Reveal>
+        </Container>
+      </section>
     </main>
   );
 };

@@ -1,65 +1,45 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { ButtonAnchor, Container, MonoLabel } from '@/components/ui';
 import { useLanguage } from '@/context/LanguageContext';
+import { contact } from '@/data/profile';
 import { getResumePath } from '@/data/resume';
 
-const Motion = motion;
-
 const Contact = () => {
-  const shouldReduceMotion = useReducedMotion();
   const { locale, messages: m } = useLanguage();
-  const resumePath = getResumePath(locale);
-  const fadeUp = (delay = 0) => ({
-    initial: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
-    animate: { opacity: 1, y: 0 },
-    transition: { delay, duration: 0.6 },
-  });
 
   return (
-    <main id="top" className="min-h-screen px-4 pt-28 pb-24">
-      <section className="max-w-5xl mx-auto text-center">
-        <Motion.p {...fadeUp(0)} className="text-sm uppercase text-app-accent/80 tracking-widest">
-          {m.contact.kicker}
-        </Motion.p>
-        <Motion.h1 {...fadeUp(0.1)} className="text-4xl md:text-5xl font-semibold text-app-text mt-2">
-          {m.contact.title}
-        </Motion.h1>
-        <Motion.p {...fadeUp(0.2)} className="text-app-muted mt-4">
-          {m.contact.introBefore}
-          <span className="text-app-text">karakoyunlutalha34@gmail.com</span>
-          {m.contact.introAfter}
-        </Motion.p>
-      </section>
-
-      <section className="max-w-5xl mx-auto mt-10">
-        <Motion.div
-          {...fadeUp(0.3)}
-          className="rounded-2xl border border-app-border bg-app-surface p-8 text-center"
-        >
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="mailto:karakoyunlutalha34@gmail.com"
-              className="px-6 py-3 border border-app-accent text-app-accent rounded hover:bg-app-surface transition-colors"
-            >
-              {m.contact.emailMe}
-            </a>
-            <a
-              href={resumePath}
-              download
-              className="px-6 py-3 border border-app-border text-app-text rounded hover:bg-app-surface transition-colors"
-            >
+    <main id="top" className="relative overflow-hidden">
+      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
+      <Container className="relative flex min-h-[80vh] flex-col justify-center pb-24 pt-36">
+        <div className="animate-fade-up motion-reduce:animate-none">
+          <MonoLabel className="text-[13px] text-app-accent">{m.contact.kicker}</MonoLabel>
+          <h1 className="mt-4 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-app-heading md:text-7xl">
+            {m.contact.title}
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-app-muted">
+            {m.contact.introBefore}
+            <span className="text-app-heading">{contact.email}</span>
+            {m.contact.introAfter}
+          </p>
+          <a
+            href={`mailto:${contact.email}`}
+            className="mt-10 inline-block break-all font-mono text-xl text-app-heading underline decoration-app-border-strong underline-offset-8 transition-colors hover:decoration-app-accent md:text-2xl"
+          >
+            {contact.email}
+          </a>
+          <div className="mt-12 flex flex-wrap gap-3">
+            <ButtonAnchor href={`mailto:${contact.email}`}>{m.contact.emailMe}</ButtonAnchor>
+            <ButtonAnchor variant="secondary" href={getResumePath(locale)} download>
               {m.contact.downloadResume}
-            </a>
-            <a
-              href="https://github.com/TalhaKarakoyunlu"
-              target="_blank"
-              rel="noreferrer"
-              className="px-6 py-3 border border-app-border text-app-text rounded hover:bg-app-surface transition-colors"
-            >
+            </ButtonAnchor>
+            <ButtonAnchor variant="secondary" href={contact.github} target="_blank" rel="noreferrer">
               {m.contact.github}
-            </a>
+            </ButtonAnchor>
+            <ButtonAnchor variant="secondary" href={contact.linkedin} target="_blank" rel="noreferrer">
+              {m.contact.linkedin}
+            </ButtonAnchor>
           </div>
-        </Motion.div>
-      </section>
+        </div>
+      </Container>
     </main>
   );
 };

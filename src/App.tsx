@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { useLanguage } from '@/context/LanguageContext';
+import RouteMeta from '@/components/RouteMeta';
+import Footer from '@/layouts/Footer';
 import Navbar from '@/layouts/Navbar';
 import About from '@/pages/About';
 import Contact from '@/pages/Contact';
 import Home from '@/pages/Home';
+import NotFound from '@/pages/NotFound';
 import ProjectDetail from '@/pages/projects/ProjectDetail';
 import Projects from '@/pages/projects/Projects';
 
@@ -12,18 +15,18 @@ type ThemeMode = 'light' | 'dark';
 
 const THEME_STORAGE_KEY = 'theme';
 
+const THEME_COLORS: Record<ThemeMode, string> = { dark: '#0a0c10', light: '#f7f8fa' };
+
+// Dark is the site's signature look, so it is the default until a visitor picks light.
 const getPreferredTheme = (): ThemeMode => {
   if (typeof window === 'undefined') {
-    return 'light';
+    return 'dark';
   }
-
-  const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-  if (storedTheme === 'light' || storedTheme === 'dark') {
-    return storedTheme;
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
   }
-
-  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-  return prefersDark ? 'dark' : 'light';
 };
 
 const ScrollToHash = () => {
@@ -51,13 +54,13 @@ function App() {
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      const themeColor = getComputedStyle(root).getPropertyValue('--color-bg').trim();
-      metaTheme.setAttribute('content', themeColor || (theme === 'dark' ? '#0f1729' : '#eef2f7'));
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Storage can be unavailable (private mode); the toggle still works for this visit.
     }
+
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
   }, [theme]);
 
   const handleToggleTheme = () => {
@@ -65,25 +68,26 @@ function App() {
   };
 
   return (
-    <BrowserRouter>
-      <div className="bg-app-bg min-h-screen text-app-text overflow-x-hidden">
-        <a
-          href="#top"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-app-surface focus:px-4 focus:py-2 focus:text-app-text focus:shadow-lg"
-        >
-          {messages.skipToContent}
-        </a>
-        <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
-        <ScrollToHash />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:slug" element={<ProjectDetail />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </div>
-    </BrowserRouter>
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-app-bg text-app-text">
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-app-surface focus:px-4 focus:py-2 focus:text-app-heading"
+      >
+        {messages.skipToContent}
+      </a>
+      <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
+      <ScrollToHash />
+      <RouteMeta />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <Footer />
+    </div>
   );
 }
 

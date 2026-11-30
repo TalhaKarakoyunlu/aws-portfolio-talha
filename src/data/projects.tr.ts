@@ -2,41 +2,90 @@ import type { ProjectDetail } from '@/data/projectTypes';
 
 export const projectsTr: ProjectDetail[] = [
   {
+    title: 'Portföy Websitesi',
+    slug: 'portfolio-website',
+    category: 'web',
+    year: 2026,
+    role: 'Tek geliştirici',
+    timeline: '2026',
+    summary:
+      'Şu an gezdiğiniz site. Tasarımını, geliştirmesini ve yayınını kendim yaptığım, React ve TypeScript ile yazılmış iki dilli bir portföy. Route 53 arkasında S3 ve CloudFront üzerinde sunucusuz olarak çalışıyor; GitHub Actions hattı AWS\'ye saklı anahtar yerine OIDC ile bağlanıyor.',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'AWS S3', 'CloudFront', 'Route 53', 'GitHub Actions'],
+    highlights: [
+      { label: 'Diller', value: 'Türkçe ve İngilizce' },
+      { label: 'Barındırma', value: 'S3 + CloudFront' },
+      { label: 'Yayın', value: 'main\'e push, dakikalar içinde canlı' },
+      { label: 'CI\'da AWS anahtarı', value: 'Yok (OIDC)' },
+    ],
+    problem:
+      'Nasıl çalıştığımın kendisi bir kanıt olan bir portföy istedim: hızlı, çalıştırması ucuz, güncel tutması kolay ve hazır bir site oluşturucudaki şablon yerine gerçek bir ürün gibi yayınlanan bir site.',
+    approach: [
+      'Arayüzü Vite üzerinde React, TypeScript ve Tailwind CSS ile kurdum. Projeler, deneyim ve yetenekler gibi tüm içerikler sayfalara gömülmek yerine tipli veri dosyalarında duruyor.',
+      'Türkçe ve İngilizce desteğini küçük ve tipli bir çeviri katmanıyla ekledim. Eksik bir metin sayfada boş görünmek yerine tip kontrolünde hata veriyor.',
+      'Statik build\'i CloudFront arkasında S3\'te barındırıp Route 53 üzerinden özel alan adına bağladım. Bu sayede çalıştırma maliyeti neredeyse sıfır.',
+      'main\'e her push\'ta build alan, S3\'e senkronlayan ve CloudFront önbelleğini temizleyen bir GitHub Actions hattı kurdum. AWS\'ye OIDC ile bağlandığı için repoda uzun ömürlü anahtar tutulmuyor.',
+      'Her sayfayı build sırasında statik HTML olarak önceden render ediyorum. Böylece arama motorları ve link önizlemeleri gerçek içeriği görüyor; Türkçe ve İngilizce proje dosyaları birbirinden ayrışırsa da build hata veriyor.',
+    ],
+    outcome: [
+      'Bir veri dosyasını düzenleyip push etmekle güncellenen, yayını baştan sona hattın üstlendiği bir site.',
+      'Sayfa bazında başlık, açıklama ve önizleme görselleri; sayfaların kullandığı veriden üretilen bir sitemap.',
+      'DNS\'ten önbellek başlıklarına kadar tamamen bana ait, küçük ama gerçek bir bulut altyapısı.',
+    ],
+    challenges: [
+      'S3 üzerindeki tek sayfalı uygulamalar özen istiyor: derin linkler ve gerçek 404\'ler için dosyaları yüklemek yetmiyor, bir CloudFront fonksiyonu ve hata sayfası ayarı gerekiyor.',
+      'Uzun proje anlatımlarında iki dili, içerikler sessizce birbirinden ayrışmadan senkron tutmak.',
+      'Hattın saklı bir kimlik bilgisi olmadan yayın yapabilmesi için GitHub ile AWS arasındaki OIDC güven ilişkisini doğru kurmak.',
+    ],
+    gallery: [
+      {
+        src: '/portfolio-website-home.webp',
+        alt: 'Portföy websitesinin koyu temadaki ana sayfası',
+        caption: 'Koyu temada ana sayfa.',
+      },
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/TalhaKarakoyunlu/aws-portfolio-talha', external: true },
+    ],
+  },
+  {
     title: 'Yangın ve Duman Tespit Sistemi',
     slug: 'fire-detection',
+    category: 'ai',
+    year: 2024,
     featured: true,
     role: 'Bilgisayarlı Görü Stajyeri',
     timeline: 'Ağu 2024 - Eyl 2024',
     summary:
-      'AFAC Tech bünyesinde gerçek zamanlı çalışan bir yangın ve duman tespit sistemi geliştirdim. Sürece OpenCV ile görüntü işleme temellerini atarak başladım, YOLOv5 prototiplerinin ardından performans farkını görünce YOLOv8 mimarisine geçiş yaptım. Kısıtlı VRAM kapasitesine sahip tüketici sınıfı donanımlarda model eğitimini başarılı bir şekilde optimize ettim.',
+      'AF/AC Bilişim bünyesinde gerçek zamanlı çalışan bir yangın ve duman tespit sistemi geliştirdim. Sürece OpenCV ile görüntü işleme temellerini atarak başladım, YOLOv5 prototiplerinin ardından performans farkını görünce YOLOv8 mimarisine geçiş yaptım. Kısıtlı VRAM kapasitesine sahip tüketici sınıfı donanımlarda model eğitimini başarılı bir şekilde optimize ettim.',
     stack: ['Python', 'YOLOv8', 'YOLOv5', 'OpenCV', 'Roboflow', 'Google Colab', 'NVIDIA CUDA'],
     highlights: [
       { label: 'En yüksek güven skoru', value: '~%90' },
       { label: 'Operasyonel güven aralığı', value: '%65 - %80' },
       { label: 'Maksimum eğitim süresi', value: '12+ saat / koşu' },
-      { label: 'Donanım', value: 'RTX 3060 (%99 kullanım)' },
+      { label: 'Donanım', value: 'RTX 3060 Laptop (%99 yük)' },
     ],
     problem:
-      'AFAC Tech firmasının endüstriyel alanlar ve depolar için, yüksek işlem gücüne sahip GPU\'ların bulunmadığı ortamlarda çalışabilecek maliyet etkin bir çözüme ihtiyacı vardı. Gerçek zamanlı derin öğrenme modelleri genelde uç cihazlarda (edge computing) yüksek hesaplama gücü gerektirdiği için buradaki asıl mühendislik problemi, doğruluk oranı ile donanım kısıtları arasındaki dengeyi kurmaktı.',
+      'AF/AC Bilişim firmasının endüstriyel alanlar ve depolar için, yüksek işlem gücüne sahip GPU\'ların bulunmadığı ortamlarda çalışabilecek maliyet etkin bir çözüme ihtiyacı vardı. Gerçek zamanlı derin öğrenme modelleri genelde uç cihazlarda (edge computing) yüksek hesaplama gücü gerektirdiği için buradaki asıl mühendislik problemi, doğruluk oranı ile donanım kısıtları arasındaki dengeyi kurmaktı.',
     approach: [
       'Derin öğrenme modellerine geçmeden önce veri setini doğru anlamak adına OpenCV ile temel görüntü işleme algoritmalarını (gri tonlama, bulanıklaştırma, kenar tespiti, erozyon/genişletme, kontürler) uyguladım.',
       'İlk yangın prototipini YOLOv5 ile ayağa kaldırdım. Hız ve doğruluk limitlerine takılınca YOLOv8 ile benchmark testleri yapıp mimariyi daha performanslı olan sürüme güncelledim.',
       'Modele duman tespiti yeteneğini ikinci bir sınıf olarak ekledim. Yangın ve duman sınıfları arasındaki veri dengesizliğini, modelin öğrenme dağılımını bozmayacak stratejik veri artırımı (data augmentation) teknikleriyle çözdüm.',
       'Sistemi sadece bir ekrandan ibaret bırakmamak için, belirlenen güven eşiği aşıldığında tespit edilen kareyi anında e-posta (Gmail) ile ileten bir uyarı mekanizması entegre ettim.',
-      'Eğitimlere ücretsiz olduğu için Google Colab üzerinde başladım. Kota sınırlarına takılınca süreci yerel donanımıma (RTX 3060) taşıdım; bunun için Linux/Colab odaklı betikleri Windows ortamına ve lokal CUDA mimarisine uyarladım.',
+      'Eğitimlere ücretsiz olduğu için Google Colab üzerinde başladım. Kota sınırlarına takılınca süreci kendi laptopuma (RTX 3060) ve Visual Studio\'ya taşıdım; bunun için Linux/Colab odaklı betikleri Windows ortamına ve lokal CUDA mimarisine uyarladım.',
       '6 GB VRAM üzerinde aşırı öğrenmeyi (overfitting) engellemek için parametreleri sürekli optimize ederek, %99 GPU kullanımıyla 16 saate varan eğitim süreçleri yürüttüm.',
     ],
     outcome: [
       'Canlı kamera akışları üzerinden sorunsuz çalışan, gerçek zamanlı bir tespit modeli.',
       'Sadece geliştirme ortamında kalan bir model değil; tespit anında e-posta atabilen, insansız izlemeye (unattended monitoring) hazır uçtan uca bir sistem.',
       'Yangın tespitinde %90\'a varan güven (confidence) skoru; çevresel koşullara bağlı olarak günlük senaryolarda %65-80 arası stabil çalışma performansı.',
-      'Özel çıkarım (inference) donanımı gerektirmeyen, küçük ve orta ölçekli endüstriyel alanlar için ideal, hafif ve optimize edilmiş bir mimari.',
+      'Özel çıkarım (inference) donanımı gerektirmeyen hafif bir yapı: küçük endüstriyel alanlar ve depolar için maliyet etkin bir seçenek, daha basit ev kullanımında da gayet iş görür.',
     ],
     challenges: [
       'Roboflow üzerinden alınan duman veri setinin kısıtlı çeşitliliği; veri artırımı uygularken modelin doğruluğunu kaybetmemesi için sınırları çok iyi ayarlamak gerekti.',
       'Colab GPU kotasının proje ortasında dolmasıyla birlikte, hazır bir CUDA ortamı olmadan tüm yapılandırmayı yerel makineye taşımak zorunda kalmam.',
       'Sınırlı kapasiteye sahip (6 GB VRAM) tüketici sınıfı bir GPU ile çalışmanın, batch size ve model parametrelerinde sürekli bir bütçe/performans optimizasyonu gerektirmesi.',
       'Erken durdurma (early stopping) mekanizması olmadan koşulan 12-16 saatlik eğitimlerde, yanlış bir hiperparametre seçiminin koca bir günü çöpe atma riski taşıması.',
+      'Bir ara internetten GPU kiralamayı da düşündüm, ama tüm süreç hâlâ yerelde dönebiliyordu ve buna vaktim de vardı, o yüzden her şeyi kendi makinemde tuttum.',
       'Kapsam ve zaman yönetimi açısından kendi veri setimi sıfırdan toplamak yerine, açık kaynaklı Roboflow veri setlerini temizleyerek kullanmanın daha akılcı bir mühendislik kararı olduğunu fark etmem.',
     ],
     gallery: [
@@ -70,6 +119,8 @@ export const projectsTr: ProjectDetail[] = [
   {
     title: 'Qwen2.5 Müşteri Destek Sohbet Botu',
     slug: 'qwen-chatbot',
+    category: 'ai',
+    year: 2025,
     role: 'Yapay Zeka Araştırma Stajyeri',
     timeline: 'Haz 2025 - Ağu 2025',
     summary:
@@ -85,16 +136,17 @@ export const projectsTr: ProjectDetail[] = [
       'AGU\'daki araştırma projesi kapsamında, bulut tabanlı ücretli API\'lere bağımlı olmayan, tamamen yerelde çalışabilecek müşteri destek tarzı bir LLM yapısına ihtiyaç vardı. En büyük zorluk, modern bir yapay zeka modelinin yanıt kalitesini bozmadan, eğitim ve çıkarım (inference) süreçlerini yaklaşık 6 GB VRAM kısıtlaması altında stabil tutmaktı.',
     approach: [
       'Eğitim, çıkarım ve model birleştirme süreçlerini yapılandırdım. Başlangıçta CPU darboğazına sebep olan Windows üzerindeki bitsandbytes uyumsuzluklarını gidererek ortamı hazırladım.',
-      'Manuel etiketlenmiş yetersiz veri setini bırakıp Kaggle\'daki kapsamlı Bitext CSV veri setine geçtim. Hatalı UTF-8 karakterlerini, eksik asistan yanıtlarını ve düzensiz sütunları onaran bir veri dönüştürme betiği yazdım.',
-      'Modelin kısıtlı VRAM\'e sığması için 4-bit niceleme, gradyan biriktirme (gradient accumulation) ve dikkatli öğrenme oranlarıyla (LR) birlikte FP16/FP32 geri dönüş stratejilerini kullanarak LoRA eğitimi gerçekleştirdim.',
-      'Günler sürecek eğitimlerde hatalı parametrelerin zaman kaybına yol açmaması için, uzun koşulardan önce hata ayıklama amaçlı kısa testler uyguladım.',
-      'Eğitim süreciyle GPU kaynaklarının çakışmasını önlemek adına, oluşturduğum Gradio test arayüzünü varsayılan olarak CPU üzerinde çalışacak şekilde ayarladım.',
+      'Önce kendi müşteri destek veri setimi oluşturmayı denedim, ama çok fazla zaman alıyordu; bu yüzden Kaggle\'daki Bitext Customer Support veri setine geçtim. UTF-8 BOM sorunlarını, tuhaf sütun adlarını ve eksik asistan yanıtlarını (şablon yanıtlarla doldurarak) ele alan bir CSV→JSONL dönüştürme betiği yazdım.',
+      'Modelin kısıtlı VRAM\'e sığması için LoRA eğitimini 4-bit niceleme, gradient checkpointing, gradyan biriktirme (gradient accumulation) ve dikkatli öğrenme oranlarıyla yürüttüm; hassasiyet için de 4-bit → FP16 → FP32 sırasıyla bir geri dönüş (fallback) kurdum.',
+      'Uzun eğitimlerde hatalı parametrelerin zaman kaybına yol açmaması için önce kısa smoke testler koştum; koşuların birbiriyle kıyaslanabilir kalması için sabit seed ve loglama kullandım.',
+      'Önce sıfırdan bir arayüz yazmayı denedim ama değdiğinden fazla dert çıkardı; Gradio\'ya geçtim ve eğitimle GPU için kavga etmesin diye arayüzü varsayılan olarak CPU üzerinde çalışacak şekilde ayarladım.',
     ],
     outcome: [
       'Dışa bağımlı olmayan, tamamen yerel donanımda çalışan ve müşteri destek senaryolarına özel olarak eğitilmiş (fine-tune) bir Qwen2.5 modeli.',
       'Gürültülü ve düzensiz veri setlerini (CSV), model eğitimine uygun temiz JSONL formatına çeviren, yeniden kullanılabilir veri hazırlama hattı.',
       'Eğitim süreçleri ile arayüz demolarının donanımı kilitlemeden yan yana yürütülebilmesini sağlayan CPU odaklı Gradio tasarımı.',
-      'Uzun eğitim maliyetlerinden kaçınmak için geliştirilmiş hızlı doğrulama (fail-fast) pratikliği.',
+      'Sipariş iptali veya değişikliği, iade, ödeme sorunları, şifre kurtarma, sipariş takibi ve canlı temsilciye bağlanma gibi yaygın destek senaryolarında test edilmiş bir model.',
+      'Eğitim ayarları, arayüz kurulumu ve sorun giderme adımları belgelendi; iş tekrar üretilebilir ve sonradan devralınabilir durumda.',
     ],
     challenges: [
       '6 GB VRAM kısıtı nedeniyle Qwen2.5 modelini 4-bit quantize etme ve donanım sınırlarında gezen agresif batch boyutları seçme zorunluluğu.',
@@ -121,11 +173,13 @@ export const projectsTr: ProjectDetail[] = [
   {
     title: 'miRKeggGSM',
     slug: 'mirkegggsm',
+    category: 'research',
+    year: 2025,
     role: 'Öğrenci Araştırmacı - Bitirme Projesi',
     timeline: 'Eyl 2024 - Oca 2025',
     summary:
       'Biyoinformatik alanındaki bir bitirme projesine araştırmacı olarak katkı sağladım. miRNA ifade verileri ile KEGG yol (pathway) yapılarını harmanlayarak kanser sınıflandırması yapan bir makine öğrenmesi veri hattı (pipeline) geliştirdik. Danışmanlar: Prof. Dr. Burcu Bakır Güngör ve Prof. Dr. Malik Yousef.',
-    stack: ['Python', 'R', 'KNIME', 'Random Forest', 'scikit-learn'],
+    stack: ['Python', 'R', 'KNIME', 'Random Forest', 'KEGG', 'miRTarBase'],
     highlights: [
       { label: 'Kanser veri setleri', value: '12 (GEO)' },
       { label: 'Sınıflandırma yöntemi', value: 'Random Forest' },
@@ -137,13 +191,14 @@ export const projectsTr: ProjectDetail[] = [
     approach: [
       'Farklı kanser türlerini barındıran 12 ayrı miRNA veri setini GEO (Gene Expression Omnibus) platformundan indirip veri ön işlemeden geçiren Python betikleri yazdım.',
       'G-S-M (Gruplama, Puanlama, Modelleme) iş akışının uçtan uca hatasız çalışabilmesi için mevcut KNIME düğümlerindeki yapısal hataları (bug) onardım.',
-      'Performans değerlendirme aşamasını 12 veri setinin tamamında çalıştırarak algoritmaların metriklerini raporladım.',
+      'KEGG gruplarını miRTarBase\'teki hastalık ilişkileriyle zenginleştirdik; böylece geniş bir yolak (pathway) daha küçük, hastalığa özgü gruplara bölündü. Birbirinin neredeyse aynısı olan grupları da Jaccard benzerlik filtresiyle eledik.',
+      'Performans değerlendirmesini 12 veri setinin tamamında 10 katlı Monte Carlo çapraz doğrulama ile çalıştırdım, grupları robust rank aggregation ile sıraladım ve metrikleri raporladım.',
       'Uygulanan yöntemleri, elde edilen sonuçları ve biyolojik çıkarımları detaylandıran akademik bitirme raporunu kaleme aldım.',
     ],
     outcome: [
       'Akciğer, meme, mide, özofagus gibi farklı kanser türlerini içeren 12 veri setinde sorunsuz çalışan stabil bir veri hattı.',
-      'Birden fazla veri setinde 0.99\'un üzerinde başarılı AUC skoru ve %96\'lara varan sınıflandırma doğruluğu.',
-      'KEGG tabanlı hastalık gruplaması sayesinde, model performansından ödün vermeden yüzlerce özelliği 10\'dan az miRNA\'ya indirgeme başarısı.',
+      'Akciğer kanseri veri setinde 0.99\'un üzerinde AUC skoru ve %97 civarında doğruluk.',
+      'Hastalık tabanlı gruplama ile bazı durumlarda yüzlerce özellik 10\'dan az miRNA\'ya indi. Doğruluk biraz düştü, ama özellik setleri çok daha kolay yorumlanabilir hale geldi.',
     ],
     challenges: [
       'Devraldığım KNIME iş akışındaki hatalı düğümler nedeniyle, asıl analizlere başlamadan önce ciddi bir hata ayıklama (debugging) sürecinin gerekmesi.',
@@ -173,6 +228,8 @@ export const projectsTr: ProjectDetail[] = [
   {
     title: 'Pixie',
     slug: 'pixie',
+    category: 'mobile',
+    year: 2023,
     role: 'Öğrenci Geliştirici · Grup Projesi',
     timeline: '2023 (Abdullah Gül Üniversitesi)',
     summary:
@@ -201,7 +258,7 @@ export const projectsTr: ProjectDetail[] = [
     challenges: [
       'Cutout Pro API kullanımının ücretli olması sebebiyle, geliştirme ve test aşamasında maliyeti düşük tutmak için API çağrılarını dikkatli bir şekilde yönetme zorunluluğu.',
       'Ağır bir State Management (Durum Yönetimi) kütüphanesi kullanmadan, filtrelerin ve API sonuçlarının ekranda anlık güncellenmesini sağlayan karmaşık bir widget yapısı kurmak.',
-      'Galeri, kamera ve özellik modüllerinin farklı React/Flutter rotalarında olması sebebiyle, kullanıcı deneyimini bozmadan ekranlar arası veri aktarımını sağlamak.',
+      'Galeri, kamera ve özellik modüllerinin farklı Flutter rotalarında olması sebebiyle, kullanıcı deneyimini bozmadan ekranlar arası veri aktarımını sağlamak.',
     ],
     gallery: [
       {
@@ -219,22 +276,19 @@ export const projectsTr: ProjectDetail[] = [
         alt: 'Siyah beyaz ve renklendirilmiş foto yan yana',
         caption: 'Yapay zeka ile siyah beyaz görsellerin renklendirilmesi.',
       },
-      {
-        src: '/pixie-gallery.webp',
-        alt: 'Dizin tarayıcısı açık Pixie galeri seçici',
-        caption: 'Klasör yapısını destekleyen cihaz galeri yöneticisi.',
-      },
     ],
     links: [{ label: 'GitHub', href: 'https://github.com/TalhaKarakoyunlu/Pixie', external: true }],
   },
   {
     title: 'Musing',
     slug: 'music-app', // URL için kasıtlı slug: `music-app`; arayüzdeki ürün adı: "Musing".
+    category: 'web',
+    year: 2023,
     role: 'Öğrenci Geliştirici · Grup Projesi',
     timeline: 'Haz 2023 (Abdullah Gül Üniversitesi)',
     summary:
       'Spotify altyapısıyla desteklenen bir full-stack web müzik uygulaması. Kullanıcıların Spotify hesaplarıyla giriş yaparak sanatçı ve parçalara göz atabildiği, çalma listelerini yönetip 6 farklı içerik türünde arama yapabildiği, özel arayüze sahip bir platform.',
-    stack: ['HTML', 'CSS', 'Bootstrap 5', 'JavaScript', 'Node.js', 'Express.js', 'EJS', 'Spotify API'],
+    stack: ['HTML', 'CSS', 'Bootstrap 5', 'JavaScript', 'Node.js', 'Express.js', 'EJS', 'Axios', 'Spotify API'],
     highlights: [
       { label: 'Ekip boyutu', value: '3 kişi' },
       { label: 'Kimlik doğrulama', value: 'Spotify OAuth 2.0' },
@@ -242,7 +296,7 @@ export const projectsTr: ProjectDetail[] = [
       { label: 'Mimari', value: 'Server-side rendering (EJS)' },
     ],
     problem:
-      'Ders kapsamında uçtan uca çalışabilen bir full-stack web uygulaması tasarlamamız istendi. Tercihimizi özel bir Spotify arayüzü geliştirmekten yana kullandık; bu durum OAuth 2.0 güvenlik standartlarını, modern bir framework olmadan sunucu tarafı sayfa oluşturmayı (SSR) ve gerçek zamanlı bir API entegrasyonunu kısıtlı bir sürede tamamlamayı gerektiriyordu.',
+      'Yazılım Mühendisliği dersi (COMP 202) kapsamında uçtan uca çalışabilen bir full-stack web uygulaması tasarlamamız istendi. Tercihimizi özel bir Spotify arayüzü geliştirmekten yana kullandık; bu durum OAuth 2.0 güvenlik standartlarını, modern bir framework olmadan sunucu tarafı sayfa oluşturmayı (SSR) ve gerçek zamanlı bir API entegrasyonunu kısıtlı bir sürede tamamlamayı gerektiriyordu.',
     approach: [
       'Dokümantasyonları detaylıca inceleyerek, JavaScript ekosisteminde daha net örneklere ve desteklenen uç noktalara (endpoints) sahip olması nedeniyle YouTube Music yerine Spotify API\'sini tercih ettik.',
       'Tüm yetkilendirme süreçlerini (OAuth akışı, token değişimi, profil ve çalma listesi verilerine erişim) Node.js ve Express.js kullanarak sunucu tarafında yönettik.',
@@ -253,7 +307,7 @@ export const projectsTr: ProjectDetail[] = [
     outcome: [
       'Kullanıcı profili yönetimi, açık/gizli oynatma listesi senkronizasyonu ve oynatma kontrollerini içeren stabil bir web platformu.',
       'Farklı ekran boyutlarında bozulmadan çalışan, tutarlı ve özel bir kullanıcı arayüzü.',
-      'Spotify API\'sinin kısıtlamalarından kaynaklanan durumları (örneğin tam oynatma özelliği için Premium hesap zorunluluğu) analiz edip proje dokümantasyonuna ekleme.',
+      'Spotify API\'sinin kısıtlamalarından kaynaklanan durumları (oynatma için Spotify Premium hesabı ve cihazda açık bir Spotify uygulaması gerekmesi gibi) analiz edip proje dokümantasyonuna ekleme.',
     ],
     challenges: [
       'Hazır bir kimlik doğrulama kütüphanesi (Passport.js vb.) kullanmadan, Express.js üzerinde güvenli bir OAuth token yenileme ve yeniden yetkilendirme altyapısı kurmak.',
@@ -287,6 +341,7 @@ export const projectsTr: ProjectDetail[] = [
   {
     title: 'Sohbet Uygulaması',
     slug: 'chat-app',
+    category: 'mobile',
     summary: 'İstemci tarafında Flutter kullanılarak geliştirilen; mesajların ağ üzerinde AES-256 ile şifrelendiği ve MySQL veritabanında güvenli bir şekilde yedeklendiği gerçek zamanlı bir sohbet uygulaması.',
     stack: ['Flutter', 'MySQL', 'AES-256'],
     highlights: [

@@ -5,51 +5,41 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#eef2f7" />
+  <meta name="theme-color" content="#0a0c10" />
   <script>
     (function () {
+      var theme = 'dark';
       try {
-        var stored = localStorage.getItem('theme');
-        var theme = stored === 'light' || stored === 'dark'
-          ? stored
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'dark') {
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', '#0f1729');
-        }
+        if (localStorage.getItem('theme') === 'light') theme = 'light';
       } catch (_) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', '#f7f8fa');
+      }
     })();
   </script>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <style>.locale-pending #root{visibility:hidden;animation:locale-reveal 0s 1.5s forwards}@keyframes locale-reveal{to{visibility:visible}}</style>
   <script>
     (function () {
       try {
         var stored = localStorage.getItem('locale');
         var lang = stored === 'en' ? 'en' : 'tr';
         document.documentElement.lang = lang;
+        // The static HTML is Turkish. Hide it for returning English visitors until React has
+        // rendered English (main.tsx removes the class); the CSS reveals it anyway after 1.5s.
+        if (lang === 'en') document.documentElement.classList.add('locale-pending');
       } catch (_) {
         document.documentElement.lang = 'tr';
       }
     })();
   </script>
-  <title>Talha Bahadır Karakoyunlu | Bilgisayar Mühendisi</title>
-  <meta name="description"
-    content="Mobil, web ve tam yığın odaklı bilgisayar mühendisi. Flutter, ASP.NET MVC ve buluta uygun teslimat örnekleri içeren portföy." />
-  <link rel="canonical" href="https://TalhaKarakoyunlu.com" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Talha Bahadır Karakoyunlu | Bilgisayar Mühendisi" />
-  <meta property="og:description"
-    content="Mobil, web ve tam yığın odaklı bilgisayar mühendisi. Flutter, ASP.NET MVC ve buluta uygun teslimat örnekleri içeren portföy." />
-  <meta property="og:url" content="https://TalhaKarakoyunlu.com" />
-  <meta property="og:image" content="/og-image.svg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Talha Bahadır Karakoyunlu | Bilgisayar Mühendisi" />
-  <meta name="twitter:description"
-    content="Mobil, web ve tam yığın odaklı bilgisayar mühendisi. Flutter, ASP.NET MVC ve buluta uygun teslimat örnekleri içeren portföy." />
+  <!--app-head-->
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"><!--app-html--></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 

@@ -16,6 +16,18 @@ Personal portfolio built with React + Vite, deployed on AWS using S3 and CloudFr
 - CloudFront serves the site globally from the S3 origin.
 - GitHub Actions builds and deploys on every push to `main`.
 
+## Prerendering and SEO
+
+`pnpm build` runs three steps: the client build, a server build of
+`src/entry-server.tsx`, and `scripts/prerender.mjs`, which renders every route
+to its own HTML file (`dist/about/index.html`, `dist/projects/<slug>/index.html`,
+`dist/404.html`) with page-specific title, description, canonical URL and Open
+Graph tags, then writes `dist/sitemap.xml`. Routes come from `getIndexableRoutes()`
+in `src/lib/seo.ts`, so a new project entry is picked up automatically.
+
+CloudFront needs a small URL-rewrite function and a 404 error page to serve these
+files; see `infra/README.md`.
+
 ## CI/CD Pipeline
 
 Workflow: `.github/workflows/deploy.yml`
