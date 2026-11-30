@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { useLanguage } from '@/context/LanguageContext';
+import RouteMeta from '@/components/RouteMeta';
 import Navbar from '@/layouts/Navbar';
 import About from '@/pages/About';
 import Contact from '@/pages/Contact';
 import Home from '@/pages/Home';
+import NotFound from '@/pages/NotFound';
 import ProjectDetail from '@/pages/projects/ProjectDetail';
 import Projects from '@/pages/projects/Projects';
 
@@ -65,25 +67,25 @@ function App() {
   };
 
   return (
-    <BrowserRouter>
-      <div className="bg-app-bg min-h-screen text-app-text overflow-x-hidden">
-        <a
-          href="#top"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-app-surface focus:px-4 focus:py-2 focus:text-app-text focus:shadow-lg"
-        >
-          {messages.skipToContent}
-        </a>
-        <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
-        <ScrollToHash />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:slug" element={<ProjectDetail />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </div>
-    </BrowserRouter>
+    <div className="bg-app-bg min-h-screen text-app-text overflow-x-hidden">
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-app-surface focus:px-4 focus:py-2 focus:text-app-text focus:shadow-lg"
+      >
+        {messages.skipToContent}
+      </a>
+      <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
+      <ScrollToHash />
+      <RouteMeta />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
   );
 }
 

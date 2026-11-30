@@ -1,8 +1,19 @@
 export const en = {
   meta: {
-    title: 'Talha Bahadır Karakoyunlu | Computer Engineer',
+    siteName: 'Talha Bahadır Karakoyunlu',
+    aboutTitle: 'About',
+    aboutDescription:
+      'Background, internship experience, skills and education of Talha Bahadır Karakoyunlu, full-stack software engineer.',
+    projectsTitle: 'Projects',
+    projectsDescription:
+      'Case studies across full-stack web, mobile and AI work: problem, approach, outcome and the constraints along the way.',
+    contactTitle: 'Contact',
+    contactDescription: 'Get in touch with Talha Bahadır Karakoyunlu for full-stack software engineering roles and projects.',
+    notFoundTitle: 'Page not found',
+    notFoundDescription: 'The page you are looking for does not exist.',
+    title: 'Talha Bahadır Karakoyunlu | Full-Stack Software Engineer',
     description:
-      'Computer engineer focused on mobile, AI, web, and full-stack development. A portfolio showcasing Flutter, ASP.NET MVC, and cloud-native deployments.',
+      'Full-stack software engineer building products end to end: web and mobile interfaces, REST APIs, databases and cloud delivery. Portfolio with case studies.',
   },
   skipToContent: 'Skip to content',
   nav: {
@@ -13,7 +24,6 @@ export const en = {
     toggleTheme: 'Toggle color theme',
     github: 'GitHub',
     linkedin: 'LinkedIn',
-    portfolioSite: 'Portfolio website',
     email: 'Email',
     switchToTr: 'Switch to Turkish',
     switchToEn: 'Switch to English',
@@ -24,13 +34,13 @@ export const en = {
   ],
   home: {
     heroGreeting: 'Hi, I am Talha Bahadır Karakoyunlu',
-    heroTitle: 'Computer Engineer focused on AI, mobile, and web development.',
+    heroTitle: 'Full-stack software engineer building reliable products end to end.',
     downloadResume: 'Download resume',
     contactMe: 'Get in touch',
     photoAlt: 'Talha Bahadır Karakoyunlu',
     aboutHeading: 'About',
     aboutTeaser:
-      'I am a recent Computer Engineering graduate ready to tackle new challenges as a junior developer. My current focus revolves around AI, mobile, and web technologies.',
+      'I am a recent Computer Engineering graduate ready to tackle new challenges as a junior developer. I focus on owning a product as a whole, from frontend to backend to the cloud it runs on.',
     readMore: 'Read more',
     experienceHeading: 'Experience',
     expSaTitle: 'SA Tech - Software Developer Intern',

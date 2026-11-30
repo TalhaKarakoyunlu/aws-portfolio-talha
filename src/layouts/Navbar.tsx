@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FaEnvelope, FaGlobe, FaGithub, FaLinkedin, FaMoon, FaSun } from 'react-icons/fa';
+import { FaEnvelope, FaGithub, FaLinkedin, FaMoon, FaSun } from 'react-icons/fa';
 import { useLanguage } from '@/context/LanguageContext';
 
 const MotionNav = motion.nav;
@@ -99,15 +99,6 @@ const Navbar = ({ theme, onToggleTheme }: NavbarProps) => {
           aria-label={m.nav.linkedin}
         >
           <FaLinkedin />
-        </a>
-        <a
-          href="https://TalhaKarakoyunlu.com"
-          target="_blank"
-          rel="noreferrer"
-          className="hover:text-app-accent transition-colors text-xl"
-          aria-label={m.nav.portfolioSite}
-        >
-          <FaGlobe />
         </a>
         <a
           href="mailto:karakoyunlutalha34@gmail.com"

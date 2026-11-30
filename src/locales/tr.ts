@@ -2,9 +2,20 @@ import type { MessageDict } from '@/locales/en';
 
 export const tr = {
   meta: {
-    title: 'Talha Bahadır Karakoyunlu | Bilgisayar Mühendisi',
+    siteName: 'Talha Bahadır Karakoyunlu',
+    aboutTitle: 'Hakkımda',
+    aboutDescription:
+      'Full-stack yazılım mühendisi Talha Bahadır Karakoyunlu: geçmişi, staj deneyimleri, yetenekleri ve eğitimi.',
+    projectsTitle: 'Projeler',
+    projectsDescription:
+      'Full-stack web, mobil ve yapay zeka projeleri: problem, yaklaşım, sonuç ve yol boyunca karşılaşılan kısıtlar.',
+    contactTitle: 'İletişim',
+    contactDescription: 'Full-stack yazılım mühendisliği pozisyonları ve projeler için Talha Bahadır Karakoyunlu ile iletişime geçin.',
+    notFoundTitle: 'Sayfa bulunamadı',
+    notFoundDescription: 'Aradığınız sayfa mevcut değil.',
+    title: 'Talha Bahadır Karakoyunlu | Full-Stack Yazılım Mühendisi',
     description:
-      'Mobil, yapay zeka, web ve tam yığın odaklı bilgisayar mühendisi. Flutter, ASP.NET MVC ve buluta uygun teslimat örnekleri içeren portföy.',
+      'Uçtan uca ürün geliştiren full-stack yazılım mühendisi: web ve mobil arayüzler, REST API\'ler, veritabanları ve bulut üzerinde yayın. Proje detaylarıyla portföy.',
   },
   skipToContent: 'İçeriğe atla',
   nav: {
@@ -15,7 +26,6 @@ export const tr = {
     toggleTheme: 'Renk temasını değiştir',
     github: 'GitHub',
     linkedin: 'LinkedIn',
-    portfolioSite: 'Portföy sitesi',
     email: 'E-posta',
     switchToTr: 'Türkçeye geç',
     switchToEn: 'İngilizceye geç',
@@ -26,13 +36,13 @@ export const tr = {
   ],
   home: {
     heroGreeting: 'Merhaba, ben Talha Bahadır Karakoyunlu',
-    heroTitle: 'Yapay zeka, mobil, ve web odaklı bir bilgisayar mühendisiyim.',
+    heroTitle: 'Uçtan uca güvenilir ürünler geliştiren bir full-stack yazılım mühendisiyim.',
     downloadResume: 'Özgeçmişi indir',
     contactMe: 'İletişime geç',
     photoAlt: 'Talha Bahadır Karakoyunlu',
     aboutHeading: 'Hakkımda',
     aboutTeaser:
-      'Yeni mezun bir bilgisayar mühendisiyim. Bir junior yazılımcı olarak yeni şeylere atılmaya hazırım. Şu anda yapay zeka, mobil, ve web odaklı bir yol izlemeye çalışıyorum.',
+      'Yeni mezun bir bilgisayar mühendisiyim. Bir junior yazılımcı olarak yeni şeylere atılmaya hazırım. Frontend\'den backend\'e ve buluta kadar bir ürünün tamamını üstlenebilen bir mühendis olmaya odaklanıyorum.',
     readMore: 'Devamını oku',
     experienceHeading: 'Deneyim',
     expSaTitle: 'SA Tech - Yazılım Geliştirici Stajyeri',

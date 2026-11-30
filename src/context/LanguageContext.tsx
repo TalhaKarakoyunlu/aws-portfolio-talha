@@ -40,30 +40,6 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     document.documentElement.lang = locale === 'tr' ? 'tr' : 'en';
   }, [locale]);
 
-  useEffect(() => {
-    document.title = messages.meta.title;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) {
-      desc.setAttribute('content', messages.meta.description);
-    }
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', messages.meta.title);
-    }
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) {
-      ogDesc.setAttribute('content', messages.meta.description);
-    }
-    const twTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twTitle) {
-      twTitle.setAttribute('content', messages.meta.title);
-    }
-    const twDesc = document.querySelector('meta[name="twitter:description"]');
-    if (twDesc) {
-      twDesc.setAttribute('content', messages.meta.description);
-    }
-  }, [messages]);
-
   const value = useMemo(
     () => ({
       locale,
